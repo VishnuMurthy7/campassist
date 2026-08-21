@@ -81,3 +81,7 @@
 - [x] Make the public Install app control download the verified CampAssist Android APK on Android-capable browsers.
 - [x] Preserve browser/PWA installation guidance and full browser access on non-Android devices.
 - [x] Add automated coverage and browser verification for the revised install control.
+- [x] Replace the Android app launcher and adaptive icon resources with the supplied CampAssist logo.
+- [x] Restore desktop-only administrator access inside the installed Android app, matching ordinary mobile browser behavior.
+- [x] Add a direct unit test proving the native CampAssist Android user agent is blocked from administrator access.
+- [x] Rebuild, inspect, sign-verify, upload, and validate the updated branded Android APK.

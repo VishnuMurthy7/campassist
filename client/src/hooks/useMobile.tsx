@@ -10,7 +10,7 @@ export function isNativeCampAssistContainer() {
 export function useIsMobile() {
   const [isMobile, setIsMobile] = React.useState(false);
   React.useEffect(() => {
-    const update = () => setIsMobile(!isNativeCampAssistContainer() && window.innerWidth < DESKTOP_REQUIRED_BREAKPOINT);
+    const update = () => setIsMobile(isNativeCampAssistContainer() || window.innerWidth < DESKTOP_REQUIRED_BREAKPOINT);
     update(); window.addEventListener("resize", update); return () => window.removeEventListener("resize", update);
   }, []);
   return isMobile;

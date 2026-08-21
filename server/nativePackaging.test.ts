@@ -13,20 +13,21 @@ describe("native Android packaging", () => {
     expect(config).toContain('allowNavigation: ["campassist-3jxcx4fk.manus.space"]');
   });
 
-  it("keeps browser administrator restrictions while enabling the native container workspace", () => {
+  it("keeps administrator access blocked for mobile browsers and the native Android container", () => {
     const mobileGuard = fromRoot("../client/src/hooks/useMobile.tsx");
     const layout = fromRoot("../client/src/components/DashboardLayout.tsx");
 
     expect(mobileGuard).toContain("isNativeCampAssistContainer");
-    expect(mobileGuard).toContain("!isNativeCampAssistContainer()");
-    expect(layout).toContain("native={isNativeContainer}");
-    expect(layout).toContain('aria-label="Administrator navigation"');
+    expect(mobileGuard).toContain("setIsMobile(isNativeCampAssistContainer() || window.innerWidth < DESKTOP_REQUIRED_BREAKPOINT)");
+    expect(mobileGuard).not.toContain("!isNativeCampAssistContainer()");
+    expect(layout).toContain("if (isMobile) return");
+    expect(layout).toContain("not available on phones or tablets");
   });
 
   it("downloads the verified Android APK from the public install control while preserving browser guidance elsewhere", () => {
     const installControl = fromRoot("../client/src/components/InstallCampAssist.tsx");
 
-    expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/campassist-android-debug_760625b4.apk"');
+    expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/campassist-android-logo-mobile-admin-block_5bc9605b.apk"');
     expect(installControl).toContain("/Android/i.test(navigator.userAgent)");
     expect(installControl).toContain("window.location.assign(ANDROID_APK_URL)");
     expect(installControl).toContain("CampAssist works in any modern browser");
