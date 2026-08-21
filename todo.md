@@ -64,3 +64,10 @@
 - [x] Verify the administrator responsive guard implementation and document the exact blocked-state copy used by protected subroutes.
 - [x] Confirm the diagnostic record contains the complete exact administrator blocked-state copy and the shared-layout coverage statement.
 - [x] Add and verify the full exact administrator blocked-state paragraph and shared-layout coverage in the diagnostics record.
+- [x] Assess Android build tooling and select a native packaging approach that launches CampAssist without an external browser.
+- [x] Document the selected Capacitor WebView-shell approach, published-domain target, and how it preserves existing features.
+- [x] Record the Android build prerequisites, including the missing SDK and Gradle tooling, before producing the APK.
+- [x] Configure a native Android application shell that securely loads the published CampAssist application and preserves supported public and administrator flows.
+- [x] Allow administrator functionality within the native Android container while preserving the existing desktop-only restriction in ordinary browsers and the PWA.
+- [ ] Build, validate, and provide a downloadable Android APK artifact with installation guidance.
+- [ ] Publish the latest web release so the native Android shell receives the updated administrator experience from the production domain.

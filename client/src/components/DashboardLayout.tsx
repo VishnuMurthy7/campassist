@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useIsMobile } from "@/hooks/useMobile";
+import { isNativeCampAssistContainer, useIsMobile } from "@/hooks/useMobile";
 import { trpc } from "@/lib/trpc";
 
 const menuItems = [
@@ -33,14 +33,15 @@ function AccessCard() {
 }
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const isMobile = useIsMobile(); const { data: admin, isLoading } = trpc.adminAuth.me.useQuery();
+  const isMobile = useIsMobile(); const isNativeContainer = isNativeCampAssistContainer(); const { data: admin, isLoading } = trpc.adminAuth.me.useQuery();
   if (isMobile) return <div className="grid min-h-screen place-items-center bg-[#f7f6f2] p-6 text-center"><div className="max-w-md rounded-3xl border border-[#102a43]/10 bg-white p-8 shadow-[0_20px_55px_-36px_rgba(16,42,67,.5)]"><span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-[#102a43] text-[#e8c569]"><MonitorX className="h-7 w-7"/></span><p className="mt-6 text-xs font-bold uppercase tracking-[.15em] text-[#b8891d]">Desktop workspace</p><h1 className="mt-2 font-serif text-3xl font-semibold text-[#102a43]">Administrator access is available on a laptop or PC.</h1><p className="mt-4 text-sm leading-6 text-[#5c7590]">For the security and clarity of campus management tasks, this workspace is not available on phones or tablets. Please continue from a desktop browser.</p></div></div>;
   if (isLoading) return <div className="grid min-h-screen place-items-center bg-[#f7f6f2]"><div className="h-8 w-8 animate-spin rounded-full border-2 border-[#b8891d] border-t-transparent"/></div>;
   if (!admin) return <AccessCard />;
-  return <Workspace admin={admin}>{children}</Workspace>;
+  return <Workspace admin={admin} native={isNativeContainer}>{children}</Workspace>;
 }
 
-function Workspace({ admin, children }: { admin: AdminIdentity; children: React.ReactNode }) {
+function Workspace({ admin, children, native }: { admin: AdminIdentity; children: React.ReactNode; native: boolean }) {
   const [location, navigate] = useLocation(); const utils = trpc.useUtils(); const logout = trpc.adminAuth.logout.useMutation({ onSuccess: () => { utils.adminAuth.me.invalidate(); navigate("/"); } }); const active = menuItems.find(item => item.path === location) ?? menuItems[0];
+  if (native) return <div className="min-h-screen bg-[#f7f6f2]"><header className="border-b border-[#102a43]/10 bg-[#102a43] px-4 pb-4 pt-6 text-white"><div className="flex items-start justify-between gap-3"><div><p className="font-serif text-xl font-semibold">CampAssist</p><p className="mt-1 text-xs text-white/65">{admin.collegeName} · Private session active</p></div><button type="button" onClick={() => logout.mutate()} className="rounded-lg border border-white/20 px-3 py-2 text-xs font-semibold text-white">Log out</button></div><nav aria-label="Administrator navigation" className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1">{menuItems.map(item => <button type="button" key={item.path} onClick={() => navigate(item.path)} className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold ${location === item.path ? "bg-[#e8c569] text-[#102a43]" : "bg-white/10 text-white/85"}`}><item.icon className="mr-1.5 inline h-3.5 w-3.5"/>{item.label}</button>)}</nav></header><main className="p-4"><p className="mb-5 text-xs font-bold uppercase tracking-[.14em] text-[#b8891d]">{active.label}</p>{children}</main></div>;
   return <div className="min-h-screen bg-[#f7f6f2] lg:grid lg:grid-cols-[248px_1fr]"><aside className="flex min-h-screen flex-col bg-[#102a43] p-4 text-white"><div className="flex items-center gap-3 border-b border-white/10 px-2 pb-5"><span className="grid h-9 w-9 place-items-center rounded-lg bg-white/10 text-[#e8c569]"><BookOpenCheck className="h-5 w-5"/></span><div><p className="font-serif font-semibold">CampAssist</p><p className="mt-0.5 text-[10px] font-bold uppercase tracking-[.14em] text-[#a6b9c8]">Administration</p></div></div><nav className="mt-6 grid gap-1">{menuItems.map(item => <button type="button" key={item.path} onClick={() => navigate(item.path)} className={`flex h-10 items-center gap-3 rounded-lg px-3 text-left text-sm font-medium transition-colors ${location === item.path ? "bg-[#e8c569] text-[#102a43]" : "text-white/70 hover:bg-white/10 hover:text-white"}`}><item.icon className="h-4 w-4"/>{item.label}</button>)}</nav><div className="mt-auto border-t border-white/10 pt-4"><p className="px-2 text-sm font-semibold">{admin.collegeName}</p><p className="mt-1 px-2 text-xs text-white/55">{admin.email}</p><button type="button" onClick={() => logout.mutate()} className="mt-4 flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-medium text-white/70 hover:bg-white/10 hover:text-white"><LogOut className="h-4 w-4"/>Log out</button></div></aside><div><header className="flex h-[76px] items-center justify-between border-b border-[#102a43]/10 bg-[#f7f6f2]/90 px-8 backdrop-blur"><div><p className="text-xs font-bold uppercase tracking-[.14em] text-[#b8891d]">{admin.collegeName}</p><h1 className="mt-0.5 font-serif text-xl font-semibold text-[#102a43]">{active.label}</h1></div><span className="inline-flex items-center gap-2 text-xs font-semibold text-[#5c7590]"><span className="h-2 w-2 rounded-full bg-[#5b9279]"/>Private session active</span></header><main className="min-h-[calc(100vh-76px)] p-8">{children}</main></div></div>;
 }
