@@ -53,7 +53,8 @@
 - [x] Document Android PWA installation guidance and the desktop-only administrator limitation in the final handoff.
 - [x] Remove all bundled college, help-content, administrator, and request records so this independent copy opens as a fresh installation.
 - [x] Diagnose database state, schema exports, server logs, type checks, automated tests, and public/admin application paths; resolve any confirmed defects.
-- [ ] Verify the empty-state experience, create a release checkpoint, and provide the new project’s publishing and download guidance.
+- [x] Verify the empty-state experience, create a release checkpoint, and provide the new project’s publishing and download guidance.
+- [x] Document the independent copy’s publishing flow, new production-domain expectation, and Android PWA installation path for the final handoff.
 - [x] Verify the running public and administrator routes end to end, including the no-college state and access restriction.
 - [x] Explicitly rule out the reported adminAccounts schema-export runtime issue on the relevant application paths.
 - [x] Verify the blocked administrator interface at mobile and tablet breakpoints for the administrator route and its subroutes.
