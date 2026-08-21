@@ -51,3 +51,15 @@
 - [x] Save a new final checkpoint after the Android install control, PWA validation, and CampAssist rebrand changes (8dc29265).
 - [x] Add standard Android PWA icon declarations and validate the manifest, service worker, and public mobile experience.
 - [x] Document Android PWA installation guidance and the desktop-only administrator limitation in the final handoff.
+- [x] Remove all bundled college, help-content, administrator, and request records so this independent copy opens as a fresh installation.
+- [x] Diagnose database state, schema exports, server logs, type checks, automated tests, and public/admin application paths; resolve any confirmed defects.
+- [ ] Verify the empty-state experience, create a release checkpoint, and provide the new project’s publishing and download guidance.
+- [x] Verify the running public and administrator routes end to end, including the no-college state and access restriction.
+- [x] Explicitly rule out the reported adminAccounts schema-export runtime issue on the relevant application paths.
+- [x] Verify the blocked administrator interface at mobile and tablet breakpoints for the administrator route and its subroutes.
+- [x] Verify the help, request-submission, request-tracking, and representative administrator routes in the fresh no-college state.
+- [x] Review and record the rendered phone and tablet administrator block states for the root and requests subroutes.
+- [x] Inspect and document the rendered blocked-state copy on the administrator requests subroute at phone and tablet breakpoints.
+- [x] Verify the administrator responsive guard implementation and document the exact blocked-state copy used by protected subroutes.
+- [x] Confirm the diagnostic record contains the complete exact administrator blocked-state copy and the shared-layout coverage statement.
+- [x] Add and verify the full exact administrator blocked-state paragraph and shared-layout coverage in the diagnostics record.
