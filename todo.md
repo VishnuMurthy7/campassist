@@ -71,7 +71,7 @@
 - [x] Allow administrator functionality within the native Android container while preserving the existing desktop-only restriction in ordinary browsers and the PWA.
 - [x] Build, validate, and provide a downloadable Android APK artifact with installation guidance.
 - [x] Publish the latest web release so the native Android shell receives the updated administrator experience from the production domain.
-- [ ] Verify the published native-container code path and confirm ordinary browser/PWA administrator blocking remains unchanged.
+- [x] Verify the published native-container code path and confirm ordinary browser/PWA administrator blocking remains unchanged.
 - [x] Diagnose and resolve any service-worker or release-cache behavior preventing the published domain from serving the latest native-container bundle.
-- [ ] Publish the service-worker cache-version update so the production domain loads the latest native-container bundle.
-- [ ] Deliver the direct APK URL with Android installation steps and the debug-build limitation.
+- [x] Publish the service-worker cache-version update so the production domain loads the latest native-container bundle.
+- [x] Deliver the direct APK URL with Android installation steps and the debug-build limitation.
