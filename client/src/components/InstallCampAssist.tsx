@@ -8,14 +8,20 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
+const ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/campassist-android-debug_760625b4.apk";
+
 export function InstallCampAssist() {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showGuide, setShowGuide] = useState(false);
   const [isInstalled, setIsInstalled] = useState(false);
+  const [isAndroid, setIsAndroid] = useState(false);
+  const [isNativeContainer, setIsNativeContainer] = useState(false);
 
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
     setIsInstalled(standalone);
+    setIsAndroid(/Android/i.test(navigator.userAgent));
+    setIsNativeContainer(/CampAssistNative\/1\.0/.test(navigator.userAgent));
 
     const onBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();
@@ -27,6 +33,11 @@ export function InstallCampAssist() {
   }, []);
 
   const install = async () => {
+    if (isAndroid) {
+      window.location.assign(ANDROID_APK_URL);
+      return;
+    }
+
     if (!installPrompt) {
       setShowGuide(true);
       return;
@@ -38,28 +49,28 @@ export function InstallCampAssist() {
     setInstallPrompt(null);
   };
 
-  if (isInstalled) return null;
+  if (isInstalled || isNativeContainer) return null;
 
   return (
     <>
-      <Button type="button" variant="ghost" size="icon" onClick={install} className="text-[#102a43] hover:bg-[#e9ece7] md:hidden" aria-label="Install CampAssist on Android" title="Install CampAssist">
+      <Button type="button" variant="ghost" size="icon" onClick={install} className="text-[#102a43] hover:bg-[#e9ece7] md:hidden" aria-label={isAndroid ? "Download CampAssist Android APK" : "Install CampAssist"} title={isAndroid ? "Download Android APK" : "Install CampAssist"}>
         <Download className="h-4 w-4" />
       </Button>
       <Button type="button" variant="outline" onClick={install} className="hidden gap-2 border-[#102a43]/15 bg-white text-[#102a43] hover:bg-[#e9ece7] md:flex">
         <Smartphone className="h-4 w-4" />
-        Install app
+        {isAndroid ? "Download APK" : "Install app"}
       </Button>
 
       <Dialog open={showGuide} onOpenChange={setShowGuide}>
         <DialogContent className="max-w-md bg-[#f7f6f2] text-[#102a43]">
           <DialogHeader>
-            <DialogTitle className="font-serif text-2xl">Install CampAssist</DialogTitle>
-            <DialogDescription className="text-[#486581]">Add the public portal to an Android home screen for an app-like experience.</DialogDescription>
+            <DialogTitle className="font-serif text-2xl">Use CampAssist in your browser</DialogTitle>
+            <DialogDescription className="text-[#486581]">CampAssist works in any modern browser. You can also install the browser app where supported.</DialogDescription>
           </DialogHeader>
           <ol className="space-y-2 pl-5 text-sm leading-6 text-[#486581]">
-            <li>Open this published CampAssist site in Chrome on Android.</li>
-            <li>Open Chrome’s three-dot menu and choose <strong className="text-[#102a43]">Install app</strong> or <strong className="text-[#102a43]">Add to Home screen</strong>.</li>
-            <li>Open CampAssist from the new home-screen icon to browse help, submit requests, and track them.</li>
+            <li>Continue using this site in your preferred browser to access help, submissions, and request tracking.</li>
+            <li>Where available, use the browser menu to choose <strong className="text-[#102a43]">Install app</strong> or <strong className="text-[#102a43]">Add to Home screen</strong>.</li>
+            <li>On Android, use this page’s Install app button to download the native CampAssist APK instead.</li>
           </ol>
           <p className="rounded-lg border border-[#b8891d]/25 bg-[#fff8e5] p-3 text-xs leading-5 text-[#684f18]">Administrator accounts remain available only on desktop or laptop systems, as required for secure content management.</p>
         </DialogContent>

@@ -22,5 +22,14 @@ describe("native Android packaging", () => {
     expect(layout).toContain("native={isNativeContainer}");
     expect(layout).toContain('aria-label="Administrator navigation"');
   });
-});
 
+  it("downloads the verified Android APK from the public install control while preserving browser guidance elsewhere", () => {
+    const installControl = fromRoot("../client/src/components/InstallCampAssist.tsx");
+
+    expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/campassist-android-debug_760625b4.apk"');
+    expect(installControl).toContain("/Android/i.test(navigator.userAgent)");
+    expect(installControl).toContain("window.location.assign(ANDROID_APK_URL)");
+    expect(installControl).toContain("CampAssist works in any modern browser");
+    expect(installControl).toContain("isInstalled || isNativeContainer");
+  });
+});

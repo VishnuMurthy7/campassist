@@ -78,3 +78,6 @@
 - [x] Prevent the public college entry field from displaying any search results while the visitor is typing.
 - [x] Require an exact college name or exact 10-character college code only when the visitor submits with Open app; open a matching college or show “No colleges found.”
 - [x] Add automated coverage and browser verification for the private, exact-match college-entry flow.
+- [x] Make the public Install app control download the verified CampAssist Android APK on Android-capable browsers.
+- [x] Preserve browser/PWA installation guidance and full browser access on non-Android devices.
+- [x] Add automated coverage and browser verification for the revised install control.
