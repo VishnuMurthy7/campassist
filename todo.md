@@ -1,0 +1,53 @@
+# Project TODO
+
+- [x] Define relational database tables for categories, sub-categories, knowledge-base questions, and public complaints.
+- [x] Add backend procedures with input validation and strict role-based authorization for every admin action.
+- [x] Build an elegant responsive public portal with category-to-question guided help flow.
+- [x] Build a public complaint and enquiry submission form that issues a unique tracking ID.
+- [x] Build a public tracking page that shows a complaint's status using its tracking ID only.
+- [x] Build a secure admin sign-in entry point and protect all administrative views and procedures.
+- [x] Build the admin dashboard with total, open, in-progress, resolved, and category statistics.
+- [x] Build category and sub-category create, edit, and delete management.
+- [x] Build knowledge-base question and answer create, edit, and delete management.
+- [x] Build complaint viewing, filtering, and status update management.
+- [x] Build registered-user viewing and role-management controls.
+- [x] Add initial campus help categories, sub-categories, and helpful Q&A content for the demo.
+- [x] Write automated backend tests for public tracking, submission, and administrative authorization.
+- [x] Run TypeScript checks, tests, migration verification, and visual responsive checks.
+- [x] Save a completed project checkpoint and prepare the handoff.
+- [x] Verify the public category-to-question guided-help flow, including loading, empty, and error states.
+- [x] Verify public submission persists a request and displays its generated tracking ID.
+- [x] Verify public tracking displays matching, not-found, and error states without authentication.
+- [x] Verify the administrator sign-in entry point and authorization applied to all administrative procedures.
+- [x] Save the final checkpoint after completing the end-to-end verification.
+- [x] Add a public homepage search bar that finds predefined questions and campus topics quickly.
+- [x] Add an administrator complaint statistics chart grouped by category.
+- [x] Test the new search and statistics visualizations.
+- [x] Save the enhancement checkpoint.
+- [x] Rebrand visible application surfaces and managed metadata from Campus Helpdesk to CampAssist.
+- [x] Restore secure desktop-only administrator accounts with registration, persistent sessions, password changes, and email-based reset links.
+- [x] Restore college-scoped administrator CRUD for topics, areas, Q&A, answer images, requests, users, and statistics.
+- [x] Restore welcome-first college search by name or unique 10-character mixed-case alphanumeric code, with public and administrator launch choices.
+- [x] Complete an Android-installable CampAssist PWA for public user flows while directing administrator access to desktop/laptop systems.
+- [x] Add a welcome-first college search that accepts a college name or generated 10-character college code.
+- [x] Store college profiles with unique generated mixed-case alphanumeric codes.
+- [x] Add persistent administrator accounts linked to a college, using securely hashed passwords and authenticated sessions.
+- [x] Restrict all administrator pages and account flows to desktop/laptop screen sizes with a clear mobile/tablet block.
+- [x] Add a public launcher that distinguishes opening the campus helpdesk from running it as an administrator.
+- [x] Add administrator account registration requiring college name, registered email, and password.
+- [x] Add administrator login, explicit logout, and a persistent secure session that remains active until logout or expiry.
+- [x] Add a password change flow requiring the current password, new password, and confirmation.
+- [x] Add a secure forgotten-password email-reset flow for registered administrator emails.
+- [x] Scope administrator content, requests, and statistics to the account's linked college.
+- [x] Add full administrator create, edit, and delete flows for topics, areas, and predefined Q&A.
+- [x] Add answer-image upload, storage, editing, and public answer display.
+- [x] Add multi-college seed content and test secure account, reset, college-scope, and content-management workflows.
+- [x] Save the completed administrator-account and multi-college checkpoint.
+- [x] Verify every new college receives a unique exactly 10-character code containing uppercase letters, lowercase letters, and numbers.
+- [x] Verify forgotten-password requests create one-time reset links and send them only to the matching registered administrator email.
+- [x] Verify the welcome screen renders separate public and administrator launch actions in the final build.
+- [x] Seed and verify distinct topics, areas, and predefined Q&A for at least two colleges in the rebuilt multi-college platform.
+- [x] Save the verified CampAssist PWA and restored multi-college administrator experience as a final checkpoint.
+- [x] Save a new final checkpoint after the Android install control, PWA validation, and CampAssist rebrand changes (8dc29265).
+- [x] Add standard Android PWA icon declarations and validate the manifest, service worker, and public mobile experience.
+- [x] Document Android PWA installation guidance and the desktop-only administrator limitation in the final handoff.
