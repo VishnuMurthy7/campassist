@@ -75,3 +75,6 @@
 - [x] Diagnose and resolve any service-worker or release-cache behavior preventing the published domain from serving the latest native-container bundle.
 - [x] Publish the service-worker cache-version update so the production domain loads the latest native-container bundle.
 - [x] Deliver the direct APK URL with Android installation steps and the debug-build limitation.
+- [x] Prevent the public college entry field from displaying any search results while the visitor is typing.
+- [x] Require an exact college name or exact 10-character college code only when the visitor submits with Open app; open a matching college or show “No colleges found.”
+- [x] Add automated coverage and browser verification for the private, exact-match college-entry flow.

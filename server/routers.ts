@@ -8,6 +8,7 @@ import { consumePasswordReset, createAdminSession, createPasswordReset, destroyA
 import { getAdminComplaints, getAdminStats, getDb, getPublicCategories, getPublicKnowledgeBaseEntries, getPublicSubcategories, searchPublicHelp } from "./db";
 import { storagePut } from "./storage";
 import { sendAdminPasswordResetEmail } from "./email";
+import { findExactCollegeMatch } from "./collegeResolution";
 import { systemRouter } from "./_core/systemRouter";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { publicProcedure, router } from "./_core/trpc";
@@ -40,7 +41,11 @@ export const appRouter = router({
     }),
   }),
   colleges: router({
-    search: publicProcedure.input(z.object({ query: z.string().trim().max(160).default("") })).query(async ({ input }) => { const db = requireDb(await getDb()); const term = `%${input.query}%`; return db.select({ id: colleges.id, name: colleges.name, code: colleges.code, location: colleges.location, description: colleges.description }).from(colleges).where(and(eq(colleges.isActive, true), input.query ? or(like(colleges.name, term), like(colleges.code, term))! : undefined)).orderBy(asc(colleges.name)).limit(10); }),
+    resolve: publicProcedure.input(z.object({ query: z.string().trim().min(1).max(160) })).query(async ({ input }) => {
+      const db = requireDb(await getDb());
+      const candidates = await db.select({ id: colleges.id, name: colleges.name, code: colleges.code, location: colleges.location, description: colleges.description }).from(colleges).where(and(eq(colleges.isActive, true), or(eq(colleges.name, input.query), eq(colleges.code, input.query))!)).limit(10);
+      return findExactCollegeMatch(input.query, candidates);
+    }),
   }),
   catalog: router({
     categories: publicProcedure.input(z.object({ collegeId: collegeIdSchema })).query(({ input }) => getPublicCategories(input.collegeId)),
