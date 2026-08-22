@@ -1,6 +1,6 @@
-import { and, asc, count, desc, eq, like, or, sql } from "drizzle-orm";
+import { and, asc, count, desc, eq, inArray, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { categories, colleges, complaints, InsertUser, knowledgeBaseEntries, subcategories, users } from "../drizzle/schema";
+import { categories, colleges, complaints, InsertUser, knowledgeBaseEntries, knowledgeBaseImages, subcategories, users } from "../drizzle/schema";
 import { ENV } from "./_core/env";
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -46,7 +46,13 @@ export async function getPublicSubcategories(collegeId: number, categoryId: numb
 export async function getPublicKnowledgeBaseEntries(collegeId: number, subcategoryId: number) {
   const db = await getDb();
   if (!db) return [];
-  return db.select({ entry: knowledgeBaseEntries }).from(knowledgeBaseEntries).innerJoin(subcategories, eq(knowledgeBaseEntries.subcategoryId, subcategories.id)).innerJoin(categories, eq(subcategories.categoryId, categories.id)).where(and(eq(categories.collegeId, collegeId), eq(subcategories.id, subcategoryId), eq(categories.isActive, true), eq(subcategories.isActive, true), eq(knowledgeBaseEntries.isActive, true))).orderBy(asc(knowledgeBaseEntries.sortOrder), asc(knowledgeBaseEntries.id));
+  const rows = await db.select({ entry: knowledgeBaseEntries }).from(knowledgeBaseEntries).innerJoin(subcategories, eq(knowledgeBaseEntries.subcategoryId, subcategories.id)).innerJoin(categories, eq(subcategories.categoryId, categories.id)).where(and(eq(categories.collegeId, collegeId), eq(subcategories.id, subcategoryId), eq(categories.isActive, true), eq(subcategories.isActive, true), eq(knowledgeBaseEntries.isActive, true))).orderBy(asc(knowledgeBaseEntries.sortOrder), asc(knowledgeBaseEntries.id));
+  if (!rows.length) return [];
+  const entryIds = rows.map(row => row.entry.id);
+  const photos = await db.select().from(knowledgeBaseImages).where(inArray(knowledgeBaseImages.entryId, entryIds)).orderBy(asc(knowledgeBaseImages.sortOrder), asc(knowledgeBaseImages.id));
+  const photosByEntry = new Map<number, typeof photos>();
+  for (const photo of photos) photosByEntry.set(photo.entryId, [...(photosByEntry.get(photo.entryId) ?? []), photo]);
+  return rows.map(row => ({ entry: { ...row.entry, images: photosByEntry.get(row.entry.id) ?? [] } }));
 }
 
 export async function searchPublicHelp(collegeId: number, query: string) {

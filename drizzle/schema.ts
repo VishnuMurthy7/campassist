@@ -77,6 +77,19 @@ export const knowledgeBaseEntries = mysqlTable(
   table => [index("knowledge_subcategory_idx").on(table.subcategoryId)],
 );
 
+export const knowledgeBaseImages = mysqlTable(
+  "knowledgeBaseImages",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    entryId: int("entryId").notNull().references(() => knowledgeBaseEntries.id, { onDelete: "cascade" }),
+    imageKey: varchar("imageKey", { length: 512 }).notNull(),
+    imageUrl: varchar("imageUrl", { length: 768 }).notNull(),
+    sortOrder: int("sortOrder").default(0).notNull(),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+  },
+  table => [index("knowledge_images_entry_idx").on(table.entryId)],
+);
+
 export const adminAccounts = mysqlTable("adminAccounts", {
   id: int("id").autoincrement().primaryKey(),
   collegeId: int("collegeId").notNull().references(() => colleges.id, { onDelete: "cascade" }),
@@ -139,5 +152,6 @@ export type College = typeof colleges.$inferSelect;
 export type Category = typeof categories.$inferSelect;
 export type Subcategory = typeof subcategories.$inferSelect;
 export type KnowledgeBaseEntry = typeof knowledgeBaseEntries.$inferSelect;
+export type KnowledgeBaseImage = typeof knowledgeBaseImages.$inferSelect;
 export type Complaint = typeof complaints.$inferSelect;
 export type AdminAccount = typeof adminAccounts.$inferSelect;

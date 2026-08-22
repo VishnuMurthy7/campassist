@@ -3,6 +3,8 @@ import { useLocation } from "wouter";
 import { BarChart3, BookOpenCheck, CheckCircle2, CircleDot, Clock3, FileText, ImagePlus, KeyRound, Pencil, Plus, Save, Search, Trash2, XCircle } from "lucide-react";
 import { toast } from "sonner";
 import DashboardLayout from "@/components/DashboardLayout";
+import AdminAccountPanel from "@/pages/AdminAccountPanel";
+import AdminKnowledgeGallery from "@/pages/AdminKnowledgeGallery";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -52,5 +54,5 @@ function Knowledge() {
 
 function Account() { const [currentPassword, setCurrentPassword] = useState(""); const [password, setPassword] = useState(""); const [confirmPassword, setConfirmPassword] = useState(""); const change = trpc.adminAuth.changePassword.useMutation({ onSuccess: () => { toast.success("Password updated. Your session remains active."); setCurrentPassword(""); setPassword(""); setConfirmPassword(""); }, onError: error => toast.error(error.message) }); const save = (event: FormEvent) => { event.preventDefault(); if (password !== confirmPassword) return toast.error("New passwords do not match."); change.mutate({ currentPassword, password }); }; return <><Heading eyebrow="Private administrator account" title="Password & account security" description="Change your password using the current password, then a confirmed replacement."/><Card className="max-w-2xl"><form onSubmit={save} className="grid gap-5"><div><Label className="mb-2 block">Current password</Label><Input type="password" value={currentPassword} onChange={event => setCurrentPassword(event.target.value)} required autoComplete="current-password"/></div><div><Label className="mb-2 block">New password</Label><Input type="password" value={password} onChange={event => setPassword(event.target.value)} required minLength={8} autoComplete="new-password"/><p className="mt-1 text-xs text-[#7e97aa]">Use at least 8 characters including a letter and a number.</p></div><div><Label className="mb-2 block">Confirm new password</Label><Input type="password" value={confirmPassword} onChange={event => setConfirmPassword(event.target.value)} required minLength={8} autoComplete="new-password"/></div><Button disabled={change.isPending} className="w-fit bg-[#102a43] text-white"><Save className="mr-2 h-4 w-4"/>Change password</Button></form></Card></>; }
 
-function AdminWorkspace() { const [location] = useLocation(); if (location === "/admin/requests") return <Requests/>; if (location === "/admin/topics") return <Topics/>; if (location === "/admin/knowledge") return <Knowledge/>; if (location === "/admin/account") return <Account/>; return <Overview/>; }
+function AdminWorkspace() { const [location] = useLocation(); if (location === "/admin/requests") return <Requests/>; if (location === "/admin/topics") return <Topics/>; if (location === "/admin/knowledge") return <AdminKnowledgeGallery/>; if (location === "/admin/account") return <AdminAccountPanel/>; return <Overview/>; }
 export default function Admin() { return <DashboardLayout><AdminWorkspace/></DashboardLayout>; }

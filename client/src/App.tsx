@@ -11,7 +11,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
 function Router() {
-  return <Switch><Route path="/" component={Home} /><Route path="/help" component={Help} /><Route path="/submit" component={SubmitRequest} /><Route path="/track" component={TrackRequest} /><Route path="/admin" component={Admin} /><Route path="/admin/requests" component={Admin} /><Route path="/admin/topics" component={Admin} /><Route path="/admin/knowledge" component={Admin} /><Route path="/admin/users" component={Admin} /><Route path="/404" component={NotFound} /><Route component={NotFound} /></Switch>;
+  return <Switch><Route path="/" component={Home} /><Route path="/help" component={Help} /><Route path="/submit" component={SubmitRequest} /><Route path="/track" component={TrackRequest} /><Route path="/admin" component={Admin} /><Route path="/admin/requests" component={Admin} /><Route path="/admin/topics" component={Admin} /><Route path="/admin/knowledge" component={Admin} /><Route path="/admin/account" component={Admin} /><Route path="/admin/users" component={Admin} /><Route path="/404" component={NotFound} /><Route component={NotFound} /></Switch>;
 }
 
 export default function App() {

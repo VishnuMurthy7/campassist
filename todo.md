@@ -85,3 +85,13 @@
 - [x] Restore desktop-only administrator access inside the installed Android app, matching ordinary mobile browser behavior.
 - [x] Add a direct unit test proving the native CampAssist Android user agent is blocked from administrator access.
 - [x] Rebuild, inspect, sign-verify, upload, and validate the updated branded Android APK.
+- [x] Fix the `/admin/account` route so signed-in administrators see account details instead of a 404 page.
+- [x] Display the administrator’s college name, unique 10-character college code, logout control, and password controls on the Account page.
+- [x] Display the active college’s unique 10-character code in the lower-left administrator sidebar.
+- [x] Add secure Account-page password change fields for previous password, new password, and confirmation, plus the existing reset-link action without modifying email or API configuration.
+- [x] Add database-backed multi-photo attachments to Q&A entries, including administrator upload, review, removal, and public display.
+- [x] Add migrations, tests, and browser verification for the repaired Account page and multi-photo Q&A workflow.
+- [x] Ensure appended Q&A photos receive deterministic next sort orders.
+- [x] Migrate preserved legacy single-image Q&As into the managed photo table without deleting their existing references.
+- [x] Complete safe end-to-end multi-photo browser verification without altering existing user content.
+- [x] Browser-verify an isolated two-photo Q&A in the public Help page before and after removing one persisted photo, then clean up all temporary records.
