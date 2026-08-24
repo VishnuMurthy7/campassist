@@ -66,7 +66,7 @@ export async function searchPublicHelp(collegeId: number, query: string) {
   return [...topicMatches.map(item => ({ kind: "topic" as const, id: item.id, title: item.name, detail: item.description || "Campus help topic" })), ...questionMatches.map(item => ({ kind: "question" as const, id: item.id, title: item.question, detail: `${item.categoryName} · ${item.subcategoryName}`, answer: item.answer, imageUrl: item.imageUrl }))];
 }
 
-export async function getAdminComplaints(collegeId: number, input: { status?: "open" | "in_progress" | "resolved" | "closed"; categoryId?: number; search?: string }) {
+export async function getAdminComplaints(collegeId: number, input: { status?: "open" | "in_progress" | "resolved" | "closed" | "rejected"; categoryId?: number; search?: string }) {
   const db = await getDb();
   if (!db) return [];
   const conditions = [eq(complaints.collegeId, collegeId)];

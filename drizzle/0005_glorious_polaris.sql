@@ -1,0 +1,2 @@
+ALTER TABLE `complaints` MODIFY COLUMN `status` enum('open','in_progress','resolved','closed','rejected') NOT NULL DEFAULT 'open';--> statement-breakpoint
+ALTER TABLE `colleges` ADD CONSTRAINT `colleges_name_unq` UNIQUE(`name`);

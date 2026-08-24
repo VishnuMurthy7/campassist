@@ -31,7 +31,7 @@ export const colleges = mysqlTable("colleges", {
   isActive: boolean("isActive").default(true).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
-}, table => [unique("colleges_code_unq").on(table.code)]);
+}, table => [unique("colleges_code_unq").on(table.code), unique("colleges_name_unq").on(table.name)]);
 
 export const categories = mysqlTable("categories", {
   id: int("id").autoincrement().primaryKey(),
@@ -133,7 +133,7 @@ export const complaints = mysqlTable(
     contactName: varchar("contactName", { length: 120 }).notNull(),
     contactEmail: varchar("contactEmail", { length: 320 }),
     contactPhone: varchar("contactPhone", { length: 32 }),
-    status: mysqlEnum("status", ["open", "in_progress", "resolved", "closed"]).default("open").notNull(),
+    status: mysqlEnum("status", ["open", "in_progress", "resolved", "closed", "rejected"]).default("open").notNull(),
     adminNotes: text("adminNotes"),
     createdAt: timestamp("createdAt").defaultNow().notNull(),
     updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),

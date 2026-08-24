@@ -95,3 +95,10 @@
 - [x] Migrate preserved legacy single-image Q&As into the managed photo table without deleting their existing references.
 - [x] Complete safe end-to-end multi-photo browser verification without altering existing user content.
 - [x] Browser-verify an isolated two-photo Q&A in the public Help page before and after removing one persisted photo, then clean up all temporary records.
+- [x] Allow an administrator to reject their college-scoped enquiries and complaints from the request-management screen.
+- [x] Allow an administrator to permanently delete only their college-scoped enquiries and complaints from the request-management screen.
+- [x] Prevent creating an administrator account for an existing college name, regardless of email address, and show “College name already exists.”
+- [x] Add regression tests and browser verification for request rejection/deletion and duplicate college-name registration validation.
+- [x] Verify the signed-in administrator request detail through focused tRPC integration and UI-control regression coverage, confirming rejection and deletion are college-scoped without changing live request data while browser authentication is unavailable.
+- [x] Verify duplicate-college registration returns the exact conflict message and does not create a second administrator account.
+- [x] Add and run focused integration coverage for rejected request updates, confirming same-college success and other-college denial.
