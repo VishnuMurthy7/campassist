@@ -111,4 +111,4 @@
 - [x] Replace the Android launcher and adaptive icon assets with the new transparent CampAssist mark.
 - [x] Show the new CampAssist mark during Android app launch instead of the existing default launch branding.
 - [x] Rebuild, inspect, sign-verify, and validate the refreshed Android APK and save a checkpoint.
-- [ ] Save a release checkpoint containing the transparent Android launcher and opening-screen branding update.
+- [x] Save a release checkpoint containing the transparent Android launcher and opening-screen branding update.
