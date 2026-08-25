@@ -106,4 +106,4 @@
 - [x] Verify the provider’s sender requirements and password-reset delivery path without sending reset emails to real administrators.
 - [x] Permanently remove all created colleges and their linked administrator accounts, topics, Q&As, photos, enquiries, and complaints to return the app to a fresh state.
 - [x] Verify the empty fresh-state experience, run validation, and save a checkpoint.
-- [ ] Save a release checkpoint containing the validated Gmail SMTP reset-delivery configuration and fully cleared college-scoped data.
+- [x] Save a release checkpoint containing the validated Gmail SMTP reset-delivery configuration and fully cleared college-scoped data.
