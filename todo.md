@@ -102,3 +102,8 @@
 - [x] Verify the signed-in administrator request detail through focused tRPC integration and UI-control regression coverage, confirming rejection and deletion are college-scoped without changing live request data while browser authentication is unavailable.
 - [x] Verify duplicate-college registration returns the exact conflict message and does not create a second administrator account.
 - [x] Add and run focused integration coverage for rejected request updates, confirming same-college success and other-college denial.
+- [x] Configure the provided password-reset email credential and requested sender address without exposing the key in source code.
+- [x] Verify the provider’s sender requirements and password-reset delivery path without sending reset emails to real administrators.
+- [x] Permanently remove all created colleges and their linked administrator accounts, topics, Q&As, photos, enquiries, and complaints to return the app to a fresh state.
+- [x] Verify the empty fresh-state experience, run validation, and save a checkpoint.
+- [ ] Save a release checkpoint containing the validated Gmail SMTP reset-delivery configuration and fully cleared college-scoped data.
