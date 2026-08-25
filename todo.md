@@ -107,3 +107,8 @@
 - [x] Permanently remove all created colleges and their linked administrator accounts, topics, Q&As, photos, enquiries, and complaints to return the app to a fresh state.
 - [x] Verify the empty fresh-state experience, run validation, and save a checkpoint.
 - [x] Save a release checkpoint containing the validated Gmail SMTP reset-delivery configuration and fully cleared college-scoped data.
+- [x] Create a transparent CampAssist logo asset from the supplied mark, removing its white outer background.
+- [x] Replace the Android launcher and adaptive icon assets with the new transparent CampAssist mark.
+- [x] Show the new CampAssist mark during Android app launch instead of the existing default launch branding.
+- [x] Rebuild, inspect, sign-verify, and validate the refreshed Android APK and save a checkpoint.
+- [ ] Save a release checkpoint containing the transparent Android launcher and opening-screen branding update.

@@ -8,7 +8,7 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-const ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/campassist-android-logo-mobile-admin-block_5bc9605b.apk";
+const ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/campassist-android-transparent-logo_65de60eb.apk";
 
 export function InstallCampAssist() {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
