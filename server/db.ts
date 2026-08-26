@@ -5,6 +5,12 @@ import { ENV } from "./_core/env";
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
+const RELATED_STOP_WORDS = new Set(["about", "after", "again", "also", "answer", "answers", "because", "before", "being", "between", "campus", "could", "does", "each", "from", "have", "help", "into", "more", "need", "needed", "only", "other", "please", "question", "should", "that", "their", "there", "these", "they", "this", "through", "using", "what", "when", "which", "with", "would", "your"]);
+
+export function relatedKeywords(value: string) {
+  return Array.from(new Set((value.toLowerCase().match(/[a-z0-9]{4,}/g) ?? []).filter(word => !RELATED_STOP_WORDS.has(word)))).slice(0, 24);
+}
+
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try { _db = drizzle(process.env.DATABASE_URL); }
@@ -64,6 +70,28 @@ export async function searchPublicHelp(collegeId: number, query: string) {
     db.select({ id: knowledgeBaseEntries.id, question: knowledgeBaseEntries.question, answer: knowledgeBaseEntries.answer, imageUrl: knowledgeBaseEntries.imageUrl, categoryName: categories.name, subcategoryName: subcategories.name }).from(knowledgeBaseEntries).innerJoin(subcategories, eq(knowledgeBaseEntries.subcategoryId, subcategories.id)).innerJoin(categories, eq(subcategories.categoryId, categories.id)).where(and(eq(categories.collegeId, collegeId), eq(knowledgeBaseEntries.isActive, true), eq(subcategories.isActive, true), eq(categories.isActive, true), or(like(knowledgeBaseEntries.question, term), like(knowledgeBaseEntries.answer, term), like(subcategories.name, term), like(categories.name, term))!)).orderBy(asc(knowledgeBaseEntries.sortOrder), asc(knowledgeBaseEntries.id)).limit(6),
   ]);
   return [...topicMatches.map(item => ({ kind: "topic" as const, id: item.id, title: item.name, detail: item.description || "Campus help topic" })), ...questionMatches.map(item => ({ kind: "question" as const, id: item.id, title: item.question, detail: `${item.categoryName} · ${item.subcategoryName}`, answer: item.answer, imageUrl: item.imageUrl }))];
+}
+
+export async function getRelatedPublicKnowledgeBaseEntries(collegeId: number, entryId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  const [selected] = await db.select({ id: knowledgeBaseEntries.id, question: knowledgeBaseEntries.question, answer: knowledgeBaseEntries.answer }).from(knowledgeBaseEntries).innerJoin(subcategories, eq(knowledgeBaseEntries.subcategoryId, subcategories.id)).innerJoin(categories, eq(subcategories.categoryId, categories.id)).where(and(eq(knowledgeBaseEntries.id, entryId), eq(categories.collegeId, collegeId), eq(categories.isActive, true), eq(subcategories.isActive, true), eq(knowledgeBaseEntries.isActive, true))).limit(1);
+  if (!selected) return [];
+  const importantTerms = relatedKeywords(`${selected.question} ${selected.answer}`);
+  if (!importantTerms.length) return [];
+  const candidates = await db.select({ id: knowledgeBaseEntries.id, question: knowledgeBaseEntries.question, answer: knowledgeBaseEntries.answer, categoryId: categories.id, categoryName: categories.name, subcategoryId: subcategories.id, subcategoryName: subcategories.name, sortOrder: knowledgeBaseEntries.sortOrder }).from(knowledgeBaseEntries).innerJoin(subcategories, eq(knowledgeBaseEntries.subcategoryId, subcategories.id)).innerJoin(categories, eq(subcategories.categoryId, categories.id)).where(and(eq(categories.collegeId, collegeId), eq(categories.isActive, true), eq(subcategories.isActive, true), eq(knowledgeBaseEntries.isActive, true))).limit(120);
+
+  return candidates
+    .filter(candidate => candidate.id !== entryId)
+    .map(candidate => {
+      const candidateTerms = new Set(relatedKeywords(`${candidate.question} ${candidate.answer}`));
+      const score = importantTerms.reduce((total, term) => total + (candidateTerms.has(term) ? 1 : 0), 0);
+      return { ...candidate, score };
+    })
+    .filter(candidate => candidate.score > 0)
+    .sort((left, right) => right.score - left.score || Number(left.sortOrder) - Number(right.sortOrder) || left.id - right.id)
+    .slice(0, 2)
+    .map(({ score: _score, sortOrder: _sortOrder, ...candidate }) => candidate);
 }
 
 export async function getAdminComplaints(collegeId: number, input: { status?: "open" | "in_progress" | "resolved" | "closed" | "rejected"; categoryId?: number; search?: string }) {

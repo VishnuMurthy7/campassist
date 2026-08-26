@@ -5,7 +5,7 @@ import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { adminAccounts, adminPasswordResets, adminSessions, categories, colleges, complaints, knowledgeBaseEntries, knowledgeBaseImages, subcategories } from "../drizzle/schema";
 import { consumePasswordReset, createAdminSession, createPasswordReset, destroyAdminSession, generateCollegeCode, hashPassword, verifyPassword } from "./adminAuth";
-import { getAdminComplaints, getAdminStats, getDb, getPublicCategories, getPublicKnowledgeBaseEntries, getPublicSubcategories, searchPublicHelp } from "./db";
+import { getAdminComplaints, getAdminStats, getDb, getPublicCategories, getPublicKnowledgeBaseEntries, getPublicSubcategories, getRelatedPublicKnowledgeBaseEntries, searchPublicHelp } from "./db";
 import { storagePut } from "./storage";
 import { sendAdminPasswordResetEmail } from "./email";
 import { findExactCollegeMatch } from "./collegeResolution";
@@ -60,6 +60,7 @@ export const appRouter = router({
     categories: publicProcedure.input(z.object({ collegeId: collegeIdSchema })).query(({ input }) => getPublicCategories(input.collegeId)),
     subcategories: publicProcedure.input(z.object({ collegeId: collegeIdSchema, categoryId: collegeIdSchema })).query(async ({ input }) => (await getPublicSubcategories(input.collegeId, input.categoryId)).map(item => item.subcategory)),
     questions: publicProcedure.input(z.object({ collegeId: collegeIdSchema, subcategoryId: collegeIdSchema })).query(async ({ input }) => (await getPublicKnowledgeBaseEntries(input.collegeId, input.subcategoryId)).map(item => item.entry)),
+    relatedQuestions: publicProcedure.input(z.object({ collegeId: collegeIdSchema, questionId: collegeIdSchema })).query(({ input }) => getRelatedPublicKnowledgeBaseEntries(input.collegeId, input.questionId)),
     search: publicProcedure.input(z.object({ collegeId: collegeIdSchema, query: z.string().trim().min(2).max(160) })).query(({ input }) => searchPublicHelp(input.collegeId, input.query)),
   }),
   requests: router({

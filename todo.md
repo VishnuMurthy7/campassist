@@ -112,3 +112,7 @@
 - [x] Show the new CampAssist mark during Android app launch instead of the existing default launch branding.
 - [x] Rebuild, inspect, sign-verify, and validate the refreshed Android APK and save a checkpoint.
 - [x] Save a release checkpoint containing the transparent Android launcher and opening-screen branding update.
+- [x] Open Q&A photos in an in-app viewer with an upper-right close control and browser Back support.
+- [x] Add keyword-based related Q&A suggestions across topics and areas beneath an opened public answer.
+- [x] Preserve the existing Submit a request action alongside related-answer suggestions.
+- [x] Add regression tests and browser verification for the Q&A image viewer and related-suggestion flow.
