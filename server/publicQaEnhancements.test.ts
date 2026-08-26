@@ -20,12 +20,18 @@ describe("public Q&A enhancements", () => {
     expect(database).toContain("eq(categories.collegeId, collegeId)");
   });
 
-  it("keeps Q&A photos in-app with a closeable dialog, browser Back support, related answers, and request help", () => {
+  it("keeps Q&A photos in-app with close, Back, bounded zoom, related answers, and request help", () => {
     const help = source("../client/src/pages/Help.tsx");
 
     expect(help).toContain("<Dialog open={Boolean(viewerPhoto)}");
     expect(help).toContain("window.history.pushState");
     expect(help).toContain('window.addEventListener("popstate", closeOnBack)');
+    expect(help).toContain("const MIN_ZOOM = 1");
+    expect(help).toContain("const MAX_ZOOM = 3");
+    expect(help).toContain('aria-label="Zoom in"');
+    expect(help).toContain('aria-label="Zoom out"');
+    expect(help).toContain('aria-label="Reset zoom"');
+    expect(help).toContain("setViewerZoom(MIN_ZOOM)");
     expect(help).toContain("Related answers");
     expect(help).toContain("trpc.catalog.relatedQuestions.useQuery");
     expect(help).toContain('href="/submit"');

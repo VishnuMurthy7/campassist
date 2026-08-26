@@ -116,3 +116,6 @@
 - [x] Add keyword-based related Q&A suggestions across topics and areas beneath an opened public answer.
 - [x] Preserve the existing Submit a request action alongside related-answer suggestions.
 - [x] Add regression tests and browser verification for the Q&A image viewer and related-suggestion flow.
+- [x] Add in-app Q&A photo viewer controls for zoom in, zoom out, and reset zoom.
+- [x] Keep image zoom within usable bounds and reset it when the viewer closes or a different photo opens.
+- [x] Add regression tests and browser verification for image viewer zoom controls.
