@@ -119,3 +119,7 @@
 - [x] Add in-app Q&A photo viewer controls for zoom in, zoom out, and reset zoom.
 - [x] Keep image zoom within usable bounds and reset it when the viewer closes or a different photo opens.
 - [x] Add regression tests and browser verification for image viewer zoom controls.
+- [x] Style the in-app Q&A image viewer’s upper-right close control in red without changing its close or browser Back behavior.
+- [x] Verify the red close control in the viewer and save a checkpoint.
+- [x] Verify the image-viewer close control’s rendered background color through browser computed styles, then save the final red-close checkpoint.
+- [ ] Save a final checkpoint after verified red image-viewer close-control styling.

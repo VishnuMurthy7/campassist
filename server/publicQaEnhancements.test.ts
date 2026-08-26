@@ -32,6 +32,7 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('aria-label="Zoom out"');
     expect(help).toContain('aria-label="Reset zoom"');
     expect(help).toContain("setViewerZoom(MIN_ZOOM)");
+    expect(help).toContain("[&_[data-slot=dialog-close]]:!bg-[#d9414e]");
     expect(help).toContain("Related answers");
     expect(help).toContain("trpc.catalog.relatedQuestions.useQuery");
     expect(help).toContain('href="/submit"');

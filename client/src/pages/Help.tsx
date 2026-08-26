@@ -266,7 +266,7 @@ export default function Help() {
       </main>
 
       <Dialog open={Boolean(viewerPhoto)} onOpenChange={open => { if (!open) closeViewer(); }}>
-        <DialogContent className="max-h-[92vh] max-w-5xl overflow-hidden border-0 bg-[#102a43] p-3 text-white sm:p-5">
+        <DialogContent className="max-h-[92vh] max-w-5xl overflow-hidden border-0 bg-[#102a43] p-3 text-white [&_[data-slot=dialog-close]]:!bg-[#d9414e] [&_[data-slot=dialog-close]]:!text-white [&_[data-slot=dialog-close]]:opacity-100 [&_[data-slot=dialog-close]]:shadow-md [&_[data-slot=dialog-close]]:hover:!bg-[#b72e3b] [&_[data-slot=dialog-close]]:focus-visible:ring-2 [&_[data-slot=dialog-close]]:focus-visible:ring-white sm:p-5">
           <DialogTitle className="sr-only">{viewerPhoto?.alt ?? "Supporting photo"}</DialogTitle>
           <div className="absolute top-3 left-3 z-10 flex items-center gap-1 rounded-full border border-white/15 bg-[#061c30]/90 p-1 shadow-lg sm:top-5 sm:left-5" aria-label="Image zoom controls">
             <Button type="button" size="icon" variant="ghost" className="h-8 w-8 rounded-full text-white hover:bg-white/15 hover:text-white" onClick={() => setViewerZoom(zoom => Math.max(MIN_ZOOM, Number((zoom - ZOOM_STEP).toFixed(2))))} disabled={viewerZoom <= MIN_ZOOM} aria-label="Zoom out"><Minus className="h-4 w-4" /></Button>
