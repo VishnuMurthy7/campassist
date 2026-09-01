@@ -5166,4 +5166,10 @@
 - [x] Make the selected question’s main answer larger and visually dominant.
 - [x] Make related-answer titles and metadata visibly smaller and secondary.
 - [x] Add regression coverage and verify the hierarchy on mobile and desktop.
-- [ ] Save a release checkpoint for the answer hierarchy update.
+- [x] Save a release checkpoint for the answer hierarchy update.
+
+## Main answer emphasis styling
+- [x] Add a subtle background color to the selected main answer.
+- [x] Add a subtle border so the main answer stands apart from related answers.
+- [x] Add regression coverage and verify responsive styling.
+- [ ] Save a release checkpoint for the main-answer emphasis update.

@@ -344,7 +344,9 @@ export default function Help() {
                         <button type="button" onClick={() => setQuestionId(question.id)} className="flex w-full min-w-0 items-start gap-3 p-4 text-left"><HelpCircle className={`h-5 w-5 shrink-0 ${questionId === question.id ? "text-[#b8891d]" : "text-[#7e97aa]"}`} /><span className="min-w-0 flex-1 break-words text-left font-medium text-[#102a43] [overflow-wrap:anywhere]">{question.question}</span><ChevronRight className={`h-4 w-4 text-[#7e97aa] transition-transform ${questionId === question.id ? "rotate-90" : ""}`} /></button>
                         {questionId === question.id && (
                           <div className="min-w-0 max-w-full overflow-hidden border-t border-[#b8891d]/15 px-4 py-5 pl-12 text-base font-medium leading-8 text-[#35556f] sm:text-lg sm:leading-9">
-                            <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{question.answer}</p>
+                            <div className="rounded-xl border border-[#b8891d]/20 bg-[#fffaf0] p-4 shadow-sm shadow-[#b8891d]/5 sm:p-5">
+                              <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{question.answer}</p>
+                            </div>
                             <PhotoGallery question={question} onOpenPhoto={openViewer} />
                             {(relatedLoading || Boolean(relatedQuestions?.length)) && (
                               <section className="mt-5 min-w-0 max-w-full overflow-hidden rounded-xl border border-[#102a43]/10 bg-white/70 p-3.5 text-sm sm:p-4" aria-label="Related answers">
