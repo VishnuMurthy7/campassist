@@ -5160,4 +5160,10 @@
 - [x] Keep public help questions and answers within narrow mobile viewports.
 - [x] Wrap long related-answer titles and metadata without horizontal overflow.
 - [x] Add regression coverage and verify mobile and desktop rendering.
-- [ ] Save a release checkpoint for the responsive overflow fix.
+- [x] Save a release checkpoint for the responsive overflow fix.
+
+## Main answer hierarchy
+- [x] Make the selected question’s main answer larger and visually dominant.
+- [x] Make related-answer titles and metadata visibly smaller and secondary.
+- [x] Add regression coverage and verify the hierarchy on mobile and desktop.
+- [ ] Save a release checkpoint for the answer hierarchy update.

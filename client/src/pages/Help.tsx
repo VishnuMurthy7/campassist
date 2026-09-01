@@ -343,18 +343,18 @@ export default function Help() {
                       <div key={question.id} className={`overflow-hidden rounded-xl border transition-colors ${questionId === question.id ? "border-[#b8891d]/35 bg-[#fdfbf4]" : "border-[#102a43]/10"}`}>
                         <button type="button" onClick={() => setQuestionId(question.id)} className="flex w-full min-w-0 items-start gap-3 p-4 text-left"><HelpCircle className={`h-5 w-5 shrink-0 ${questionId === question.id ? "text-[#b8891d]" : "text-[#7e97aa]"}`} /><span className="min-w-0 flex-1 break-words text-left font-medium text-[#102a43] [overflow-wrap:anywhere]">{question.question}</span><ChevronRight className={`h-4 w-4 text-[#7e97aa] transition-transform ${questionId === question.id ? "rotate-90" : ""}`} /></button>
                         {questionId === question.id && (
-                          <div className="min-w-0 max-w-full overflow-hidden border-t border-[#b8891d]/15 px-4 py-5 pl-12 text-sm leading-7 text-[#486581]">
+                          <div className="min-w-0 max-w-full overflow-hidden border-t border-[#b8891d]/15 px-4 py-5 pl-12 text-base font-medium leading-8 text-[#35556f] sm:text-lg sm:leading-9">
                             <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{question.answer}</p>
                             <PhotoGallery question={question} onOpenPhoto={openViewer} />
                             {(relatedLoading || Boolean(relatedQuestions?.length)) && (
-                              <section className="mt-5 min-w-0 max-w-full overflow-hidden rounded-xl border border-[#102a43]/10 bg-white/70 p-4" aria-label="Related answers">
-                                <div className="flex min-w-0 items-start gap-2"><BookOpenCheck className="h-4 w-4 text-[#b8891d]" /><h4 className="min-w-0 break-words font-serif text-base font-semibold text-[#102a43] [overflow-wrap:anywhere]">Related answers</h4></div>
-                                <p className="mt-1 text-xs leading-5 text-[#5c7590]">More guidance based on important words in this answer.</p>
+                              <section className="mt-5 min-w-0 max-w-full overflow-hidden rounded-xl border border-[#102a43]/10 bg-white/70 p-3.5 text-sm sm:p-4" aria-label="Related answers">
+                                <div className="flex min-w-0 items-start gap-2"><BookOpenCheck className="h-4 w-4 text-[#b8891d]" /><h4 className="min-w-0 break-words font-serif text-sm font-semibold text-[#102a43] [overflow-wrap:anywhere]">Related answers</h4></div>
+                                <p className="mt-1 text-[11px] leading-4 text-[#7e97aa]">More guidance based on important words in this answer.</p>
                                 <div className="mt-3 space-y-2">
                                   {relatedLoading
                                     ? Array.from({ length: 2 }).map((_, index) => <div className="h-14 animate-pulse rounded-lg bg-[#e9ece7]" key={index} />)
                                     : relatedQuestions?.map(related => (
-                                      <button type="button" key={related.id} onClick={() => openRelatedQuestion(related)} className="group flex w-full min-w-0 items-start gap-3 rounded-lg border border-[#102a43]/10 bg-white p-3 text-left transition-colors hover:border-[#b8891d]/35 hover:bg-[#fdfbf4]"><span className="min-w-0 flex-1"><strong className="block min-w-0 break-words text-sm text-[#102a43] [overflow-wrap:anywhere]">{related.question}</strong><span className="mt-0.5 block truncate text-xs text-[#5c7590]">{related.categoryName} · {related.subcategoryName}</span></span><ChevronRight className="h-4 w-4 shrink-0 text-[#a3b3c0] group-hover:text-[#b8891d]" /></button>
+                                      <button type="button" key={related.id} onClick={() => openRelatedQuestion(related)} className="group flex w-full min-w-0 items-start gap-2.5 rounded-lg border border-[#102a43]/10 bg-white p-2.5 text-left transition-colors hover:border-[#b8891d]/35 hover:bg-[#fdfbf4]"><span className="min-w-0 flex-1"><strong className="block min-w-0 break-words text-xs font-semibold text-[#486581] sm:text-sm [overflow-wrap:anywhere]">{related.question}</strong><span className="mt-0.5 block truncate text-[10px] text-[#8aa0b1] sm:text-[11px]">{related.categoryName} · {related.subcategoryName}</span></span><ChevronRight className="h-4 w-4 shrink-0 text-[#a3b3c0] group-hover:text-[#b8891d]" /></button>
                                     ))}
                                 </div>
                               </section>
