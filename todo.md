@@ -5172,4 +5172,12 @@
 - [x] Add a subtle background color to the selected main answer.
 - [x] Add a subtle border so the main answer stands apart from related answers.
 - [x] Add regression coverage and verify responsive styling.
-- [ ] Save a release checkpoint for the main-answer emphasis update.
+- [x] Save a release checkpoint for the main-answer emphasis update.
+
+## Mobile focused-area and related-answer refinement
+- [x] Keep focused-area headings and descriptions wrapped within narrow screens.
+- [x] Audit and constrain other public help cards with the same overflow risk.
+- [x] Collapse Related answers initially and reveal Q&As on click.
+- [x] Add a subtle hover/focus effect to related answers without competing with the main answer.
+- [x] Add regression coverage and verify mobile and desktop interaction states.
+- [ ] Save a release checkpoint for the mobile and related-answer refinement.

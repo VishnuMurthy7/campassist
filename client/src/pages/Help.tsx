@@ -97,6 +97,7 @@ export default function Help() {
   const [categoryId, setCategoryId] = useState<number | null>(null);
   const [subcategoryId, setSubcategoryId] = useState<number | null>(null);
   const [questionId, setQuestionId] = useState<number | null>(null);
+  const [relatedExpanded, setRelatedExpanded] = useState(false);
   const [viewerPhoto, setViewerPhoto] = useState<{ imageUrl: string; alt: string } | null>(null);
   const [viewerZoom, setViewerZoom] = useState(MIN_ZOOM);
   const [viewerPosition, setViewerPosition] = useState({ x: 0, y: 0 });
@@ -239,6 +240,7 @@ export default function Help() {
     setCategoryId(id);
     setSubcategoryId(null);
     setQuestionId(null);
+    setRelatedExpanded(false);
     setViewerPhoto(null);
     resetViewerTransform();
   };
@@ -246,6 +248,7 @@ export default function Help() {
   const selectSubcategory = (id: number | null) => {
     setSubcategoryId(id);
     setQuestionId(null);
+    setRelatedExpanded(false);
     setViewerPhoto(null);
     resetViewerTransform();
   };
@@ -254,6 +257,7 @@ export default function Help() {
     setCategoryId(related.categoryId);
     setSubcategoryId(related.subcategoryId);
     setQuestionId(related.id);
+    setRelatedExpanded(false);
     setViewerPhoto(null);
     resetViewerTransform();
   };
@@ -298,13 +302,13 @@ export default function Help() {
         {!categoryId && (
           <section className="mt-8">
             <h2 className="mb-4 font-serif text-2xl font-semibold">What do you need help with?</h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {categoriesLoading
                 ? Array.from({ length: 6 }).map((_, i) => <div className="h-36 animate-pulse rounded-2xl bg-[#e9ece7]" key={i} />)
                 : categories?.map(category => (
-                  <button type="button" onClick={() => selectCategory(category.id)} key={category.id} className="group rounded-2xl border border-[#102a43]/10 bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#b8891d]/35 hover:shadow-lg hover:shadow-[#102a43]/5">
+                  <button type="button" onClick={() => selectCategory(category.id)} key={category.id} className="group min-w-0 rounded-2xl border border-[#102a43]/10 bg-white p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#b8891d]/35 hover:shadow-lg hover:shadow-[#102a43]/5">
                     <span className="grid h-9 w-9 place-items-center rounded-lg bg-[#e9ece7] text-[#b8891d]"><CircleHelp className="h-4 w-4" /></span>
-                    <span className="mt-5 flex items-center justify-between gap-3"><span><strong className="block font-serif text-lg">{category.name}</strong><span className="mt-1 block text-sm text-[#5c7590]">{category.description}</span></span><ArrowRight className="h-4 w-4 shrink-0 text-[#a3b3c0] group-hover:text-[#b8891d]" /></span>
+                    <span className="mt-5 flex items-center justify-between gap-3"><span><strong className="block break-words font-serif text-lg [overflow-wrap:anywhere]">{category.name}</strong><span className="mt-1 block break-words text-sm text-[#5c7590] [overflow-wrap:anywhere]">{category.description}</span></span><ArrowRight className="h-4 w-4 shrink-0 text-[#a3b3c0] group-hover:text-[#b8891d]" /></span>
                   </button>
                 ))}
             </div>
@@ -314,14 +318,14 @@ export default function Help() {
         {categoryId && !subcategoryId && (
           <section className="mt-8">
             <button type="button" onClick={() => selectCategory(null)} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#486581] hover:text-[#102a43]"><ArrowLeft className="h-4 w-4" />All help topics</button>
-            <div className="rounded-2xl border border-[#102a43]/10 bg-white p-6 sm:p-8">
-              <div className="flex items-start gap-4"><span className="grid h-11 w-11 place-items-center rounded-xl bg-[#e9ece7] text-[#b8891d]"><BookOpenCheck className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase tracking-[.14em] text-[#b8891d]">{selectedCategory?.name}</p><h2 className="mt-1 font-serif text-3xl font-semibold">Choose a focused area</h2></div></div>
-              <div className="mt-7 grid gap-3 sm:grid-cols-2">
+            <div className="min-w-0 overflow-hidden rounded-2xl border border-[#102a43]/10 bg-white p-6 sm:p-8">
+              <div className="flex min-w-0 items-start gap-4"><span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e9ece7] text-[#b8891d]"><BookOpenCheck className="h-5 w-5" /></span><div className="min-w-0"><p className="break-words text-xs font-bold uppercase tracking-[.14em] text-[#b8891d] [overflow-wrap:anywhere]">{selectedCategory?.name}</p><h2 className="mt-1 break-words font-serif text-3xl font-semibold [overflow-wrap:anywhere]">Choose a focused area</h2></div></div>
+              <div className="mt-7 grid min-w-0 gap-3 sm:grid-cols-2">
                 {subcategoriesLoading
                   ? Array.from({ length: 4 }).map((_, i) => <div className="h-20 animate-pulse rounded-xl bg-[#e9ece7]" key={i} />)
                   : subcategories?.map(subcategory => (
-                    <button type="button" key={subcategory.id} onClick={() => selectSubcategory(subcategory.id)} className="group flex items-center gap-3 rounded-xl border border-[#102a43]/10 p-4 text-left transition-colors hover:border-[#b8891d]/35 hover:bg-[#fdfbf4]">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#e9ece7] text-xs font-bold text-[#b8891d]">{subcategory.name.slice(0, 1)}</span><span className="min-w-0 flex-1"><strong className="block truncate text-sm">{subcategory.name}</strong><span className="mt-1 block line-clamp-1 text-xs text-[#5c7590]">{subcategory.description || "Find guidance and next steps."}</span></span><ChevronRight className="h-4 w-4 text-[#a3b3c0] group-hover:text-[#b8891d]" />
+                    <button type="button" key={subcategory.id} onClick={() => selectSubcategory(subcategory.id)} className="group flex min-w-0 items-start gap-3 rounded-xl border border-[#102a43]/10 p-4 text-left transition-colors hover:border-[#b8891d]/35 hover:bg-[#fdfbf4]">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#e9ece7] text-xs font-bold text-[#b8891d]">{subcategory.name.slice(0, 1)}</span><span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]"><strong className="block break-words text-sm [overflow-wrap:anywhere]">{subcategory.name}</strong><span className="mt-1 block break-words text-xs text-[#5c7590] [overflow-wrap:anywhere]">{subcategory.description || "Find guidance and next steps."}</span></span><ChevronRight className="h-4 w-4 text-[#a3b3c0] group-hover:text-[#b8891d]" />
                     </button>
                   ))}
               </div>
@@ -350,15 +354,16 @@ export default function Help() {
                             <PhotoGallery question={question} onOpenPhoto={openViewer} />
                             {(relatedLoading || Boolean(relatedQuestions?.length)) && (
                               <section className="mt-5 min-w-0 max-w-full overflow-hidden rounded-xl border border-[#102a43]/10 bg-white/70 p-3.5 text-sm sm:p-4" aria-label="Related answers">
-                                <div className="flex min-w-0 items-start gap-2"><BookOpenCheck className="h-4 w-4 text-[#b8891d]" /><h4 className="min-w-0 break-words font-serif text-sm font-semibold text-[#102a43] [overflow-wrap:anywhere]">Related answers</h4></div>
-                                <p className="mt-1 text-[11px] leading-4 text-[#7e97aa]">More guidance based on important words in this answer.</p>
-                                <div className="mt-3 space-y-2">
+                                <button type="button" onClick={() => setRelatedExpanded(expanded => !expanded)} aria-expanded={relatedExpanded} className="group flex w-full min-w-0 items-center gap-2 rounded-lg p-1 text-left transition-colors hover:bg-[#fdfbf4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8891d]/40">
+                                  <BookOpenCheck className="h-4 w-4 shrink-0 text-[#b8891d]" /><span className="min-w-0 flex-1"><span className="block font-serif text-sm font-semibold text-[#102a43]">Related answers</span><span className="mt-0.5 block text-[11px] leading-4 text-[#7e97aa]">{relatedExpanded ? "Hide related guidance" : "Tap to see related guidance"}</span></span><ChevronRight className={`h-4 w-4 shrink-0 text-[#a3b3c0] transition-transform duration-200 group-hover:text-[#b8891d] ${relatedExpanded ? "rotate-90" : ""}`} />
+                                </button>
+                                {relatedExpanded && <div className="mt-3 space-y-2">
                                   {relatedLoading
                                     ? Array.from({ length: 2 }).map((_, index) => <div className="h-14 animate-pulse rounded-lg bg-[#e9ece7]" key={index} />)
                                     : relatedQuestions?.map(related => (
-                                      <button type="button" key={related.id} onClick={() => openRelatedQuestion(related)} className="group flex w-full min-w-0 items-start gap-2.5 rounded-lg border border-[#102a43]/10 bg-white p-2.5 text-left transition-colors hover:border-[#b8891d]/35 hover:bg-[#fdfbf4]"><span className="min-w-0 flex-1"><strong className="block min-w-0 break-words text-xs font-semibold text-[#486581] sm:text-sm [overflow-wrap:anywhere]">{related.question}</strong><span className="mt-0.5 block truncate text-[10px] text-[#8aa0b1] sm:text-[11px]">{related.categoryName} · {related.subcategoryName}</span></span><ChevronRight className="h-4 w-4 shrink-0 text-[#a3b3c0] group-hover:text-[#b8891d]" /></button>
+                                      <button type="button" key={related.id} onClick={() => openRelatedQuestion(related)} className="group flex w-full min-w-0 items-start gap-2.5 rounded-lg border border-[#102a43]/10 bg-white p-2.5 text-left transition-colors hover:border-[#b8891d]/35 hover:bg-[#fdfbf4] hover:shadow-sm hover:shadow-[#102a43]/5"><span className="min-w-0 flex-1"><strong className="block min-w-0 break-words text-xs font-semibold text-[#486581] sm:text-sm [overflow-wrap:anywhere]">{related.question}</strong><span className="mt-0.5 block truncate text-[10px] text-[#8aa0b1] sm:text-[11px]">{related.categoryName} · {related.subcategoryName}</span></span><ChevronRight className="h-4 w-4 shrink-0 text-[#a3b3c0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#b8891d]" /></button>
                                     ))}
-                                </div>
+                                </div>}
                               </section>
                             )}
                             <div className="mt-4 flex flex-wrap items-center gap-3"><CheckCircle2 className="h-4 w-4 text-[#5b9279]" /><span className="text-xs font-semibold text-[#35556f]">Was this information helpful?</span><Link href="/submit" className="text-xs font-bold text-[#b8891d] hover:underline sm:ml-auto">Need more help</Link></div>

@@ -66,6 +66,12 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('break-words text-xs font-semibold text-[#486581] sm:text-sm [overflow-wrap:anywhere]');
     expect(help).toContain('text-[11px] leading-4 text-[#7e97aa]');
     expect(help).toContain('flex flex-wrap items-center gap-3');
+    expect(help).toContain('min-w-0 overflow-hidden rounded-2xl border border-[#102a43]/10 bg-white p-6');
+    expect(help).toContain('break-words font-serif text-3xl font-semibold [overflow-wrap:anywhere]');
+    expect(help).toContain('aria-expanded={relatedExpanded}');
+    expect(help).toContain('Tap to see related guidance');
+    expect(help).toContain('hover:shadow-sm hover:shadow-[#102a43]/5');
+    expect(help).toContain('group-hover:translate-x-0.5');
     expect(help).not.toContain('target="_blank"');
   });
 });
