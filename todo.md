@@ -5147,3 +5147,11 @@
 - [x] Validate.
 - [x] Release.
 
+
+## Admin information architecture update
+- [x] Add explicit Topic selection before Area selection in Knowledge base.
+- [x] Show Knowledge base Q&As only after an Area is selected, while keeping the Q&A add form on the left.
+- [x] Preserve the selected Topic → Area context after adding a Q&A and return to the same Area view.
+- [x] Hide existing focused areas in Topics & areas until a Topic is selected.
+- [x] Add regression tests and browser verification for the organized admin flows.
+- [ ] Save a release checkpoint for the admin organization update.
