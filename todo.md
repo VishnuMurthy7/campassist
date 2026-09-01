@@ -5154,4 +5154,10 @@
 - [x] Preserve the selected Topic → Area context after adding a Q&A and return to the same Area view.
 - [x] Hide existing focused areas in Topics & areas until a Topic is selected.
 - [x] Add regression tests and browser verification for the organized admin flows.
-- [ ] Save a release checkpoint for the admin organization update.
+- [x] Save a release checkpoint for the admin organization update.
+
+## Mobile text overflow fix
+- [x] Keep public help questions and answers within narrow mobile viewports.
+- [x] Wrap long related-answer titles and metadata without horizontal overflow.
+- [x] Add regression coverage and verify mobile and desktop rendering.
+- [ ] Save a release checkpoint for the responsive overflow fix.

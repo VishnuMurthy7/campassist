@@ -280,7 +280,7 @@ export default function Help() {
 
   return (
     <PublicLayout>
-      <main className="container py-12 sm:py-16">
+      <main className="container min-w-0 max-w-full overflow-x-hidden py-12 sm:py-16">
         <div className="max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[.16em] text-[#b8891d]">{college.name} · Guided campus help</p>
           <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-[#102a43] sm:text-5xl">Let’s find your answer.</h1>
@@ -332,34 +332,34 @@ export default function Help() {
         {subcategoryId && (
           <section className="mt-8">
             <button type="button" onClick={() => selectSubcategory(null)} className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[#486581] hover:text-[#102a43]"><ArrowLeft className="h-4 w-4" />Back to {selectedCategory?.name}</button>
-            <div className="grid gap-7 lg:grid-cols-[.8fr_1.2fr]">
-              <aside className="rounded-2xl bg-[#102a43] p-6 text-white"><p className="text-xs font-bold uppercase tracking-[.14em] text-[#e8c569]">Now exploring</p><h2 className="mt-2 font-serif text-3xl font-semibold">{selectedSubcategory?.name}</h2><p className="mt-4 text-sm leading-6 text-white/70">Select the question that best reflects what you need to know.</p><div className="mt-8 border-t border-white/15 pt-5"><p className="text-sm font-medium text-[#e8c569]">No answer fits?</p><Link href="/submit"><Button variant="outline" className="mt-3 w-full border-white/20 bg-white/10 text-white hover:bg-white hover:text-[#102a43]">Submit a request <MessageSquarePlus className="ml-2 h-4 w-4" /></Button></Link></div></aside>
-              <div className="rounded-2xl border border-[#102a43]/10 bg-white p-5 sm:p-7">
+            <div className="grid min-w-0 gap-7 lg:grid-cols-[.8fr_1.2fr]">
+              <aside className="min-w-0 rounded-2xl bg-[#102a43] p-6 text-white"><p className="text-xs font-bold uppercase tracking-[.14em] text-[#e8c569]">Now exploring</p><h2 className="mt-2 font-serif text-3xl font-semibold">{selectedSubcategory?.name}</h2><p className="mt-4 text-sm leading-6 text-white/70">Select the question that best reflects what you need to know.</p><div className="mt-8 border-t border-white/15 pt-5"><p className="text-sm font-medium text-[#e8c569]">No answer fits?</p><Link href="/submit"><Button variant="outline" className="mt-3 w-full border-white/20 bg-white/10 text-white hover:bg-white hover:text-[#102a43]">Submit a request <MessageSquarePlus className="ml-2 h-4 w-4" /></Button></Link></div></aside>
+              <div className="min-w-0 overflow-hidden rounded-2xl border border-[#102a43]/10 bg-white p-5 sm:p-7">
                 <h3 className="font-serif text-2xl font-semibold">Common questions</h3>
                 <div className="mt-5 space-y-3">
                   {questionsLoading
                     ? Array.from({ length: 3 }).map((_, i) => <div className="h-16 animate-pulse rounded-xl bg-[#e9ece7]" key={i} />)
                     : questions?.map(question => (
                       <div key={question.id} className={`overflow-hidden rounded-xl border transition-colors ${questionId === question.id ? "border-[#b8891d]/35 bg-[#fdfbf4]" : "border-[#102a43]/10"}`}>
-                        <button type="button" onClick={() => setQuestionId(question.id)} className="flex w-full items-center gap-3 p-4 text-left"><HelpCircle className={`h-5 w-5 shrink-0 ${questionId === question.id ? "text-[#b8891d]" : "text-[#7e97aa]"}`} /><span className="flex-1 font-medium text-[#102a43]">{question.question}</span><ChevronRight className={`h-4 w-4 text-[#7e97aa] transition-transform ${questionId === question.id ? "rotate-90" : ""}`} /></button>
+                        <button type="button" onClick={() => setQuestionId(question.id)} className="flex w-full min-w-0 items-start gap-3 p-4 text-left"><HelpCircle className={`h-5 w-5 shrink-0 ${questionId === question.id ? "text-[#b8891d]" : "text-[#7e97aa]"}`} /><span className="min-w-0 flex-1 break-words text-left font-medium text-[#102a43] [overflow-wrap:anywhere]">{question.question}</span><ChevronRight className={`h-4 w-4 text-[#7e97aa] transition-transform ${questionId === question.id ? "rotate-90" : ""}`} /></button>
                         {questionId === question.id && (
-                          <div className="border-t border-[#b8891d]/15 px-4 py-5 pl-12 text-sm leading-7 text-[#486581]">
-                            <p className="whitespace-pre-wrap">{question.answer}</p>
+                          <div className="min-w-0 max-w-full overflow-hidden border-t border-[#b8891d]/15 px-4 py-5 pl-12 text-sm leading-7 text-[#486581]">
+                            <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{question.answer}</p>
                             <PhotoGallery question={question} onOpenPhoto={openViewer} />
                             {(relatedLoading || Boolean(relatedQuestions?.length)) && (
-                              <section className="mt-5 rounded-xl border border-[#102a43]/10 bg-white/70 p-4" aria-label="Related answers">
-                                <div className="flex items-center gap-2"><BookOpenCheck className="h-4 w-4 text-[#b8891d]" /><h4 className="font-serif text-base font-semibold text-[#102a43]">Related answers</h4></div>
+                              <section className="mt-5 min-w-0 max-w-full overflow-hidden rounded-xl border border-[#102a43]/10 bg-white/70 p-4" aria-label="Related answers">
+                                <div className="flex min-w-0 items-start gap-2"><BookOpenCheck className="h-4 w-4 text-[#b8891d]" /><h4 className="min-w-0 break-words font-serif text-base font-semibold text-[#102a43] [overflow-wrap:anywhere]">Related answers</h4></div>
                                 <p className="mt-1 text-xs leading-5 text-[#5c7590]">More guidance based on important words in this answer.</p>
                                 <div className="mt-3 space-y-2">
                                   {relatedLoading
                                     ? Array.from({ length: 2 }).map((_, index) => <div className="h-14 animate-pulse rounded-lg bg-[#e9ece7]" key={index} />)
                                     : relatedQuestions?.map(related => (
-                                      <button type="button" key={related.id} onClick={() => openRelatedQuestion(related)} className="group flex w-full items-center gap-3 rounded-lg border border-[#102a43]/10 bg-white p-3 text-left transition-colors hover:border-[#b8891d]/35 hover:bg-[#fdfbf4]"><span className="min-w-0 flex-1"><strong className="block text-sm text-[#102a43]">{related.question}</strong><span className="mt-0.5 block truncate text-xs text-[#5c7590]">{related.categoryName} · {related.subcategoryName}</span></span><ChevronRight className="h-4 w-4 shrink-0 text-[#a3b3c0] group-hover:text-[#b8891d]" /></button>
+                                      <button type="button" key={related.id} onClick={() => openRelatedQuestion(related)} className="group flex w-full min-w-0 items-start gap-3 rounded-lg border border-[#102a43]/10 bg-white p-3 text-left transition-colors hover:border-[#b8891d]/35 hover:bg-[#fdfbf4]"><span className="min-w-0 flex-1"><strong className="block min-w-0 break-words text-sm text-[#102a43] [overflow-wrap:anywhere]">{related.question}</strong><span className="mt-0.5 block truncate text-xs text-[#5c7590]">{related.categoryName} · {related.subcategoryName}</span></span><ChevronRight className="h-4 w-4 shrink-0 text-[#a3b3c0] group-hover:text-[#b8891d]" /></button>
                                     ))}
                                 </div>
                               </section>
                             )}
-                            <div className="mt-4 flex items-center gap-3"><CheckCircle2 className="h-4 w-4 text-[#5b9279]" /><span className="text-xs font-semibold text-[#35556f]">Was this information helpful?</span><Link href="/submit" className="ml-auto text-xs font-bold text-[#b8891d] hover:underline">Need more help</Link></div>
+                            <div className="mt-4 flex flex-wrap items-center gap-3"><CheckCircle2 className="h-4 w-4 text-[#5b9279]" /><span className="text-xs font-semibold text-[#35556f]">Was this information helpful?</span><Link href="/submit" className="text-xs font-bold text-[#b8891d] hover:underline sm:ml-auto">Need more help</Link></div>
                           </div>
                         )}
                       </div>

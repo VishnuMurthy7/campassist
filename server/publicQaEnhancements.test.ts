@@ -55,6 +55,13 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain("Related answers");
     expect(help).toContain("trpc.catalog.relatedQuestions.useQuery");
     expect(help).toContain('href="/submit"');
+    expect(help).toContain('min-w-0 max-w-full overflow-x-hidden');
+    expect(help).toContain('w-full min-w-0 items-start gap-3 p-4 text-left');
+    expect(help).toContain('break-words text-left font-medium');
+    expect(help).toContain('whitespace-pre-wrap break-words [overflow-wrap:anywhere]');
+    expect(help).toContain('min-w-0 max-w-full overflow-hidden rounded-xl');
+    expect(help).toContain('break-words text-sm text-[#102a43] [overflow-wrap:anywhere]');
+    expect(help).toContain('flex flex-wrap items-center gap-3');
     expect(help).not.toContain('target="_blank"');
   });
 });
