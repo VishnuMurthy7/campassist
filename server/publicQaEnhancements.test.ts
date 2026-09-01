@@ -72,6 +72,10 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('Tap to see related guidance');
     expect(help).toContain('hover:shadow-sm hover:shadow-[#102a43]/5');
     expect(help).toContain('group-hover:translate-x-0.5');
+    expect(help).toContain('transition-[grid-template-rows,opacity] duration-200 ease-out');
+    expect(help).toContain('grid-rows-[1fr] opacity-100');
+    expect(help).toContain('grid-rows-[0fr] opacity-0');
+    expect(help).toContain('motion-reduce:transition-none');
     expect(help).not.toContain('target="_blank"');
   });
 });

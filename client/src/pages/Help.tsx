@@ -357,13 +357,17 @@ export default function Help() {
                                 <button type="button" onClick={() => setRelatedExpanded(expanded => !expanded)} aria-expanded={relatedExpanded} className="group flex w-full min-w-0 items-center gap-2 rounded-lg p-1 text-left transition-colors hover:bg-[#fdfbf4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b8891d]/40">
                                   <BookOpenCheck className="h-4 w-4 shrink-0 text-[#b8891d]" /><span className="min-w-0 flex-1"><span className="block font-serif text-sm font-semibold text-[#102a43]">Related answers</span><span className="mt-0.5 block text-[11px] leading-4 text-[#7e97aa]">{relatedExpanded ? "Hide related guidance" : "Tap to see related guidance"}</span></span><ChevronRight className={`h-4 w-4 shrink-0 text-[#a3b3c0] transition-transform duration-200 group-hover:text-[#b8891d] ${relatedExpanded ? "rotate-90" : ""}`} />
                                 </button>
-                                {relatedExpanded && <div className="mt-3 space-y-2">
-                                  {relatedLoading
-                                    ? Array.from({ length: 2 }).map((_, index) => <div className="h-14 animate-pulse rounded-lg bg-[#e9ece7]" key={index} />)
-                                    : relatedQuestions?.map(related => (
-                                      <button type="button" key={related.id} onClick={() => openRelatedQuestion(related)} className="group flex w-full min-w-0 items-start gap-2.5 rounded-lg border border-[#102a43]/10 bg-white p-2.5 text-left transition-colors hover:border-[#b8891d]/35 hover:bg-[#fdfbf4] hover:shadow-sm hover:shadow-[#102a43]/5"><span className="min-w-0 flex-1"><strong className="block min-w-0 break-words text-xs font-semibold text-[#486581] sm:text-sm [overflow-wrap:anywhere]">{related.question}</strong><span className="mt-0.5 block truncate text-[10px] text-[#8aa0b1] sm:text-[11px]">{related.categoryName} · {related.subcategoryName}</span></span><ChevronRight className="h-4 w-4 shrink-0 text-[#a3b3c0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#b8891d]" /></button>
-                                    ))}
-                                </div>}
+                                <div className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${relatedExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                                  <div className="min-h-0 overflow-hidden">
+                                    <div className="mt-3 space-y-2">
+                                      {relatedLoading
+                                        ? Array.from({ length: 2 }).map((_, index) => <div className="h-14 animate-pulse rounded-lg bg-[#e9ece7]" key={index} />)
+                                        : relatedQuestions?.map(related => (
+                                          <button type="button" key={related.id} onClick={() => openRelatedQuestion(related)} className="group flex w-full min-w-0 items-start gap-2.5 rounded-lg border border-[#102a43]/10 bg-white p-2.5 text-left transition-colors hover:border-[#b8891d]/35 hover:bg-[#fdfbf4] hover:shadow-sm hover:shadow-[#102a43]/5"><span className="min-w-0 flex-1"><strong className="block min-w-0 break-words text-xs font-semibold text-[#486581] sm:text-sm [overflow-wrap:anywhere]">{related.question}</strong><span className="mt-0.5 block truncate text-[10px] text-[#8aa0b1] sm:text-[11px]">{related.categoryName} · {related.subcategoryName}</span></span><ChevronRight className="h-4 w-4 shrink-0 text-[#a3b3c0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#b8891d]" /></button>
+                                        ))}
+                                    </div>
+                                  </div>
+                                </div>
                               </section>
                             )}
                             <div className="mt-4 flex flex-wrap items-center gap-3"><CheckCircle2 className="h-4 w-4 text-[#5b9279]" /><span className="text-xs font-semibold text-[#35556f]">Was this information helpful?</span><Link href="/submit" className="text-xs font-bold text-[#b8891d] hover:underline sm:ml-auto">Need more help</Link></div>

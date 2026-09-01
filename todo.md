@@ -5180,4 +5180,10 @@
 - [x] Collapse Related answers initially and reveal Q&As on click.
 - [x] Add a subtle hover/focus effect to related answers without competing with the main answer.
 - [x] Add regression coverage and verify mobile and desktop interaction states.
-- [ ] Save a release checkpoint for the mobile and related-answer refinement.
+- [x] Save a release checkpoint for the mobile and related-answer refinement.
+
+## Related answers animation
+- [x] Add a smooth slide-down animation when Related answers expands.
+- [x] Respect reduced-motion preferences for the expansion transition.
+- [x] Add regression coverage and verify responsive animation behavior.
+- [ ] Save a release checkpoint for the Related answers animation.
