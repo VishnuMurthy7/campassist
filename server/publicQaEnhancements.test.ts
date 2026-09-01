@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { relatedKeywords } from "./db";
+import { applyViewerDrag, applyViewerPan, applyViewerPinchZoom, applyViewerZoom } from "../client/src/pages/Help";
 
 const source = (relativePath: string) => readFileSync(new URL(relativePath, import.meta.url), "utf8");
 
@@ -20,6 +21,17 @@ describe("public Q&A enhancements", () => {
     expect(database).toContain("eq(categories.collegeId, collegeId)");
   });
 
+  it("executes viewer zoom, pan, drag, wheel, and pinch transitions within bounds", () => {
+    expect(applyViewerZoom(1, 0.25)).toBe(1.25);
+    expect(applyViewerZoom(3, 0.25)).toBe(3);
+    expect(applyViewerZoom(1, -0.25)).toBe(1);
+    expect(applyViewerPan({ x: 0, y: 0 }, "ArrowRight")).toEqual({ x: 24, y: 0 });
+    expect(applyViewerPan({ x: 24, y: 0 }, "ArrowDown", true)).toEqual({ x: 24, y: 48 });
+    expect(applyViewerDrag({ x: 10, y: -5 }, { x: 100, y: 100 }, { x: 135, y: 72 })).toEqual({ x: 45, y: -33 });
+    expect(applyViewerPinchZoom(1, 100, 150)).toBe(1.5);
+    expect(applyViewerPinchZoom(2.9, 100, 200)).toBe(3);
+  });
+
   it("keeps Q&A photos in-app with close, Back, bounded zoom, related answers, and request help", () => {
     const help = source("../client/src/pages/Help.tsx");
 
@@ -32,6 +44,13 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('aria-label="Zoom out"');
     expect(help).toContain('aria-label="Reset zoom"');
     expect(help).toContain("setViewerZoom(MIN_ZOOM)");
+    expect(help).toContain('event.key === "+"');
+    expect(help).toContain("applyViewerPan(position, event.key, event.shiftKey)");
+    expect(help).toContain("onWheel={handleViewerWheel}");
+    expect(help).toContain("onPointerDown={handleViewerPointerDown}");
+    expect(help).toContain("onPointerMove={handleViewerPointerMove}");
+    expect(help).toContain("pinchDistanceRef");
+    expect(help).toContain("touch-none select-none");
     expect(help).toContain("[&_[data-slot=dialog-close]]:!bg-[#d9414e]");
     expect(help).toContain("Related answers");
     expect(help).toContain("trpc.catalog.relatedQuestions.useQuery");

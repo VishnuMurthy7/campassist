@@ -13,7 +13,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { Link } from "wouter";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import PublicLayout from "@/components/PublicLayout";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -25,6 +25,28 @@ type Photo = { id: number; imageUrl: string };
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 3;
 const ZOOM_STEP = 0.25;
+
+export type ViewerPosition = { x: number; y: number };
+
+export const clampViewerZoom = (zoom: number) => Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Number(zoom.toFixed(2))));
+
+export const applyViewerZoom = (zoom: number, delta: number) => clampViewerZoom(zoom + delta);
+
+export const applyViewerPan = (position: ViewerPosition, key: string, shiftKey = false): ViewerPosition => {
+  const step = shiftKey ? 48 : 24;
+  return {
+    x: position.x + (key === "ArrowLeft" ? -step : key === "ArrowRight" ? step : 0),
+    y: position.y + (key === "ArrowUp" ? -step : key === "ArrowDown" ? step : 0),
+  };
+};
+
+export const applyViewerDrag = (position: ViewerPosition, start: { x: number; y: number }, current: { x: number; y: number }) => ({
+  x: position.x + current.x - start.x,
+  y: position.y + current.y - start.y,
+});
+
+export const applyViewerPinchZoom = (zoom: number, previousDistance: number, distance: number) =>
+  previousDistance > 0 && distance > 0 ? clampViewerZoom(zoom * (distance / previousDistance)) : zoom;
 
 function PhotoGallery({
   question,
@@ -77,6 +99,10 @@ export default function Help() {
   const [questionId, setQuestionId] = useState<number | null>(null);
   const [viewerPhoto, setViewerPhoto] = useState<{ imageUrl: string; alt: string } | null>(null);
   const [viewerZoom, setViewerZoom] = useState(MIN_ZOOM);
+  const [viewerPosition, setViewerPosition] = useState({ x: 0, y: 0 });
+  const pointerMapRef = useRef(new Map<number, { x: number; y: number }>());
+  const dragRef = useRef<{ pointerId: number; x: number; y: number } | null>(null);
+  const pinchDistanceRef = useRef<number | null>(null);
   const enabled = Boolean(college);
 
   const { data: categories, isLoading: categoriesLoading, isError: categoriesError } = trpc.catalog.categories.useQuery(
@@ -108,22 +134,105 @@ export default function Help() {
     }
     const closeOnBack = () => {
       setViewerPhoto(null);
-      setViewerZoom(MIN_ZOOM);
+      resetViewerTransform();
     };
+    const handleViewerKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "+" || event.key === "=") {
+        event.preventDefault();
+        setViewerZoom(zoom => applyViewerZoom(zoom, ZOOM_STEP));
+      } else if (event.key === "-" || event.key === "_") {
+        event.preventDefault();
+        setViewerZoom(zoom => applyViewerZoom(zoom, -ZOOM_STEP));
+      } else if (event.key.startsWith("Arrow")) {
+        event.preventDefault();
+        setViewerPosition(position => applyViewerPan(position, event.key, event.shiftKey));
+      }
+    };
+    window.addEventListener("keydown", handleViewerKeyDown);
     window.addEventListener("popstate", closeOnBack);
-    return () => window.removeEventListener("popstate", closeOnBack);
+    return () => {
+      window.removeEventListener("keydown", handleViewerKeyDown);
+      window.removeEventListener("popstate", closeOnBack);
+    };
   }, [viewerPhoto]);
+
+  const resetViewerTransform = () => {
+    setViewerZoom(MIN_ZOOM);
+    setViewerPosition({ x: 0, y: 0 });
+  };
 
   const closeViewer = () => {
     const shouldUseBack = window.location.hash === "#campassist-photo-viewer";
     setViewerPhoto(null);
-    setViewerZoom(MIN_ZOOM);
+    resetViewerTransform();
+    pointerMapRef.current.clear();
+    dragRef.current = null;
+    pinchDistanceRef.current = null;
     if (shouldUseBack) window.history.back();
   };
 
   const openViewer = (photo: Photo, index: number, questionText: string) => {
-    setViewerZoom(MIN_ZOOM);
+    resetViewerTransform();
     setViewerPhoto({ imageUrl: photo.imageUrl, alt: `Supporting photo ${index + 1} for ${questionText}` });
+  };
+
+  const pointerDistance = (first: { x: number; y: number }, second: { x: number; y: number }) =>
+    Math.hypot(first.x - second.x, first.y - second.y);
+
+  const handleViewerPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Pointer capture can fail for synthetic/canceled events; tracking still works on the surface.
+    }
+    pointerMapRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointerMapRef.current.size === 1) {
+      dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    } else if (pointerMapRef.current.size === 2) {
+      const points = Array.from(pointerMapRef.current.values());
+      pinchDistanceRef.current = pointerDistance(points[0], points[1]);
+      dragRef.current = null;
+    }
+  };
+
+  const handleViewerPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointerMapRef.current.has(event.pointerId)) return;
+    pointerMapRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointerMapRef.current.size >= 2) {
+      const points = Array.from(pointerMapRef.current.values());
+      const distance = pointerDistance(points[0], points[1]);
+      const previousDistance = pinchDistanceRef.current;
+      if (previousDistance && distance > 0) {
+        setViewerZoom(zoom => applyViewerPinchZoom(zoom, previousDistance, distance));
+      }
+      pinchDistanceRef.current = distance;
+      return;
+    }
+    const drag = dragRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    setViewerPosition(position => applyViewerDrag(position, drag, { x: event.clientX, y: event.clientY }));
+    dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+  };
+
+  const handleViewerPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    pointerMapRef.current.delete(event.pointerId);
+    if (pointerMapRef.current.size < 2) pinchDistanceRef.current = null;
+    const remaining = Array.from(pointerMapRef.current.entries());
+    dragRef.current = remaining.length === 1
+      ? { pointerId: remaining[0][0], x: remaining[0][1].x, y: remaining[0][1].y }
+      : null;
+    try {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    } catch {
+      // The pointer may already have been released by the browser.
+    }
+  };
+
+  const handleViewerWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const direction = event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
+    setViewerZoom(zoom => applyViewerZoom(zoom, direction));
   };
 
   const selectCategory = (id: number | null) => {
@@ -131,14 +240,14 @@ export default function Help() {
     setSubcategoryId(null);
     setQuestionId(null);
     setViewerPhoto(null);
-    setViewerZoom(MIN_ZOOM);
+    resetViewerTransform();
   };
 
   const selectSubcategory = (id: number | null) => {
     setSubcategoryId(id);
     setQuestionId(null);
     setViewerPhoto(null);
-    setViewerZoom(MIN_ZOOM);
+    resetViewerTransform();
   };
 
   const openRelatedQuestion = (related: { id: number; categoryId: number; subcategoryId: number }) => {
@@ -146,7 +255,7 @@ export default function Help() {
     setSubcategoryId(related.subcategoryId);
     setQuestionId(related.id);
     setViewerPhoto(null);
-    setViewerZoom(MIN_ZOOM);
+    resetViewerTransform();
   };
 
   if (!college) {
@@ -272,10 +381,18 @@ export default function Help() {
             <Button type="button" size="icon" variant="ghost" className="h-8 w-8 rounded-full text-white hover:bg-white/15 hover:text-white" onClick={() => setViewerZoom(zoom => Math.max(MIN_ZOOM, Number((zoom - ZOOM_STEP).toFixed(2))))} disabled={viewerZoom <= MIN_ZOOM} aria-label="Zoom out"><Minus className="h-4 w-4" /></Button>
             <span className="min-w-12 text-center text-xs font-semibold tabular-nums text-white" aria-live="polite">{zoomPercent}%</span>
             <Button type="button" size="icon" variant="ghost" className="h-8 w-8 rounded-full text-white hover:bg-white/15 hover:text-white" onClick={() => setViewerZoom(zoom => Math.min(MAX_ZOOM, Number((zoom + ZOOM_STEP).toFixed(2))))} disabled={viewerZoom >= MAX_ZOOM} aria-label="Zoom in"><Plus className="h-4 w-4" /></Button>
-            <Button type="button" size="icon" variant="ghost" className="h-8 w-8 rounded-full text-white hover:bg-white/15 hover:text-white" onClick={() => setViewerZoom(MIN_ZOOM)} disabled={viewerZoom === MIN_ZOOM} aria-label="Reset zoom"><RotateCcw className="h-3.5 w-3.5" /></Button>
+            <Button type="button" size="icon" variant="ghost" className="h-8 w-8 rounded-full text-white hover:bg-white/15 hover:text-white" onClick={resetViewerTransform} disabled={viewerZoom === MIN_ZOOM && viewerPosition.x === 0 && viewerPosition.y === 0} aria-label="Reset zoom"><RotateCcw className="h-3.5 w-3.5" /></Button>
           </div>
-          <div className="max-h-[82vh] min-h-[18rem] overflow-auto rounded-lg pt-9 sm:pt-10">
-            {viewerPhoto && <img src={viewerPhoto.imageUrl} alt={viewerPhoto.alt} style={{ width: `${viewerZoom * 100}%` }} className="min-w-full max-w-none rounded-lg object-contain transition-[width] duration-200" />}
+          <div
+            className="max-h-[82vh] min-h-[18rem] overflow-hidden rounded-lg pt-9 sm:pt-10 touch-none select-none"
+            onWheel={handleViewerWheel}
+            onPointerDown={handleViewerPointerDown}
+            onPointerMove={handleViewerPointerMove}
+            onPointerUp={handleViewerPointerUp}
+            onPointerCancel={handleViewerPointerUp}
+            aria-label="Image interaction area. Use plus or minus to zoom, arrow keys to move, mouse wheel to zoom, drag to move, or pinch on touch screens."
+          >
+            {viewerPhoto && <img src={viewerPhoto.imageUrl} alt={viewerPhoto.alt} draggable={false} style={{ transform: `translate3d(${viewerPosition.x}px, ${viewerPosition.y}px, 0) scale(${viewerZoom})`, transformOrigin: "center center" }} className="mx-auto max-h-[76vh] max-w-full cursor-grab rounded-lg object-contain will-change-transform active:cursor-grabbing" />}
           </div>
         </DialogContent>
       </Dialog>
