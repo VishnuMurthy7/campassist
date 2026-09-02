@@ -101,6 +101,8 @@ export default function Help() {
   const [viewerPhoto, setViewerPhoto] = useState<{ imageUrl: string; alt: string } | null>(null);
   const [viewerZoom, setViewerZoom] = useState(MIN_ZOOM);
   const [viewerPosition, setViewerPosition] = useState({ x: 0, y: 0 });
+  const viewerOpenRef = useRef(false);
+  const suppressNextHelpBackRef = useRef(false);
   const pointerMapRef = useRef(new Map<number, { x: number; y: number }>());
   const dragRef = useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const pinchDistanceRef = useRef<number | null>(null);
@@ -134,6 +136,8 @@ export default function Help() {
       );
     }
     const closeOnBack = () => {
+      viewerOpenRef.current = false;
+      suppressNextHelpBackRef.current = true;
       setViewerPhoto(null);
       resetViewerTransform();
     };
@@ -164,6 +168,7 @@ export default function Help() {
 
   const closeViewer = () => {
     const shouldUseBack = window.location.hash === "#campassist-photo-viewer";
+    viewerOpenRef.current = false;
     setViewerPhoto(null);
     resetViewerTransform();
     pointerMapRef.current.clear();
@@ -174,6 +179,7 @@ export default function Help() {
 
   const openViewer = (photo: Photo, index: number, questionText: string) => {
     resetViewerTransform();
+    viewerOpenRef.current = true;
     setViewerPhoto({ imageUrl: photo.imageUrl, alt: `Supporting photo ${index + 1} for ${questionText}` });
   };
 
@@ -236,7 +242,43 @@ export default function Help() {
     setViewerZoom(zoom => applyViewerZoom(zoom, direction));
   };
 
+  const pushHelpStep = (step: "category" | "subcategory" | "question") => {
+    window.history.pushState({ campassistHelpStep: step }, "", window.location.href);
+  };
+
+  const openQuestion = (id: number, shouldPush = true) => {
+    if (shouldPush) pushHelpStep("question");
+    setQuestionId(id);
+    setRelatedExpanded(false);
+    setViewerPhoto(null);
+    resetViewerTransform();
+  };
+
+  useEffect(() => {
+    const handleHelpBack = (event: PopStateEvent) => {
+      if (viewerOpenRef.current) return;
+      if (suppressNextHelpBackRef.current) {
+        suppressNextHelpBackRef.current = false;
+        return;
+      }
+      if (questionId) {
+        setQuestionId(null);
+        setRelatedExpanded(false);
+        return;
+      }
+      if (subcategoryId) {
+        setSubcategoryId(null);
+        setRelatedExpanded(false);
+        return;
+      }
+      if (categoryId) setCategoryId(null);
+    };
+    window.addEventListener("popstate", handleHelpBack);
+    return () => window.removeEventListener("popstate", handleHelpBack);
+  }, [categoryId, questionId, subcategoryId]);
+
   const selectCategory = (id: number | null) => {
+    if (id) pushHelpStep("category");
     setCategoryId(id);
     setSubcategoryId(null);
     setQuestionId(null);
@@ -246,6 +288,7 @@ export default function Help() {
   };
 
   const selectSubcategory = (id: number | null) => {
+    if (id) pushHelpStep("subcategory");
     setSubcategoryId(id);
     setQuestionId(null);
     setRelatedExpanded(false);
@@ -254,12 +297,10 @@ export default function Help() {
   };
 
   const openRelatedQuestion = (related: { id: number; categoryId: number; subcategoryId: number }) => {
+    pushHelpStep("question");
     setCategoryId(related.categoryId);
     setSubcategoryId(related.subcategoryId);
-    setQuestionId(related.id);
-    setRelatedExpanded(false);
-    setViewerPhoto(null);
-    resetViewerTransform();
+    openQuestion(related.id, false);
   };
 
   if (!college) {
@@ -345,10 +386,10 @@ export default function Help() {
                     ? Array.from({ length: 3 }).map((_, i) => <div className="h-16 animate-pulse rounded-xl bg-[#e9ece7]" key={i} />)
                     : questions?.map(question => (
                       <div key={question.id} className={`overflow-hidden rounded-xl border transition-colors ${questionId === question.id ? "border-[#b8891d]/35 bg-[#fdfbf4]" : "border-[#102a43]/10"}`}>
-                        <button type="button" onClick={() => setQuestionId(question.id)} className="flex w-full min-w-0 items-start gap-3 p-4 text-left"><HelpCircle className={`h-5 w-5 shrink-0 ${questionId === question.id ? "text-[#b8891d]" : "text-[#7e97aa]"}`} /><span className="min-w-0 flex-1 break-words text-left font-medium text-[#102a43] [overflow-wrap:anywhere]">{question.question}</span><ChevronRight className={`h-4 w-4 text-[#7e97aa] transition-transform ${questionId === question.id ? "rotate-90" : ""}`} /></button>
+                        <button type="button" onClick={() => openQuestion(question.id)} className="flex w-full min-w-0 items-start gap-3 p-4 text-left"><HelpCircle className={`h-5 w-5 shrink-0 ${questionId === question.id ? "text-[#b8891d]" : "text-[#7e97aa]"}`} /><span className="min-w-0 flex-1 break-words text-left font-medium text-[#102a43] [overflow-wrap:anywhere]">{question.question}</span><ChevronRight className={`h-4 w-4 text-[#7e97aa] transition-transform ${questionId === question.id ? "rotate-90" : ""}`} /></button>
                         {questionId === question.id && (
                           <div className="min-w-0 max-w-full overflow-hidden border-t border-[#b8891d]/15 px-4 py-5 pl-12 text-base font-medium leading-8 text-[#35556f] sm:text-lg sm:leading-9">
-                            <div className="rounded-xl border border-[#b8891d]/20 bg-[#fffaf0] p-4 shadow-sm shadow-[#b8891d]/5 sm:p-5">
+                            <div className="rounded-xl border border-[#3f617d] bg-[#102f4b] p-4 text-white shadow-lg shadow-[#102f4b]/15 sm:p-5">
                               <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{question.answer}</p>
                             </div>
                             <PhotoGallery question={question} onOpenPhoto={openViewer} />

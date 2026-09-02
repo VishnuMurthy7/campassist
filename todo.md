@@ -5186,4 +5186,11 @@
 - [x] Add a smooth slide-down animation when Related answers expands.
 - [x] Respect reduced-motion preferences for the expansion transition.
 - [x] Add regression coverage and verify responsive animation behavior.
-- [ ] Save a release checkpoint for the Related answers animation.
+- [x] Save a release checkpoint for the Related answers animation.
+
+## Q&A theme and mobile back navigation
+- [x] Restyle the expanded main answer with the supplied deep navy, gold, white, and soft-blue palette.
+- [x] Ensure answer text and request actions remain readable in the new theme.
+- [x] Make mobile back navigation return through the previous help selection step.
+- [x] Add regression coverage and verify mobile and desktop behavior.
+- [ ] Save a release checkpoint for the Q&A theme and navigation update.
