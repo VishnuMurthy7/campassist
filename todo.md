@@ -5205,4 +5205,11 @@
 - [x] Add a subtle animated skeleton while Q&A content is loading.
 - [x] Keep the loading layout stable and responsive.
 - [x] Add regression coverage and verify the loading state.
-- [ ] Save a release checkpoint for the Q&A loading skeleton.
+- [x] Save a release checkpoint for the Q&A loading skeleton.
+
+## Mobile Back to top control
+- [x] Add a floating Back to top button for long Q&A lists on mobile.
+- [x] Show it only after meaningful downward scrolling and hide it near the top.
+- [x] Return smoothly to the top when activated and keep it accessible.
+- [x] Add regression coverage and verify responsive scrolling behavior.
+- [ ] Save a release checkpoint for the Back to top control.

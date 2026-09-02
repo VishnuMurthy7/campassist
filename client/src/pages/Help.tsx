@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUp,
   BookOpenCheck,
   CheckCircle2,
   ChevronRight,
@@ -98,6 +99,7 @@ export default function Help() {
   const [subcategoryId, setSubcategoryId] = useState<number | null>(null);
   const [questionId, setQuestionId] = useState<number | null>(null);
   const [relatedExpanded, setRelatedExpanded] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [viewerPhoto, setViewerPhoto] = useState<{ imageUrl: string; alt: string } | null>(null);
   const [viewerZoom, setViewerZoom] = useState(MIN_ZOOM);
   const [viewerPosition, setViewerPosition] = useState({ x: 0, y: 0 });
@@ -253,6 +255,13 @@ export default function Help() {
     setViewerPhoto(null);
     resetViewerTransform();
   };
+
+  useEffect(() => {
+    const updateBackToTopVisibility = () => setShowBackToTop(window.scrollY > 480);
+    updateBackToTopVisibility();
+    window.addEventListener("scroll", updateBackToTopVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateBackToTopVisibility);
+  }, []);
 
   useEffect(() => {
     const handleHelpBack = (event: PopStateEvent) => {
@@ -430,6 +439,8 @@ export default function Help() {
         {guidanceError && <section className="mt-8 rounded-2xl border border-[#bf616a]/20 bg-[#fff7f7] p-6 text-center"><p className="font-serif text-2xl font-semibold text-[#8a2f36]">The help guide is unavailable right now.</p><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#8a4b52]">Please try again shortly, or send a request directly to the campus team.</p><Link href="/submit"><Button className="mt-5 bg-[#102a43] text-white hover:bg-[#163b5c]">Send a request</Button></Link></section>}
         {!guidanceError && guidanceEmpty && <section className="mt-8 rounded-2xl border border-dashed border-[#102a43]/18 bg-white p-7 text-center"><p className="font-serif text-2xl font-semibold text-[#102a43]">No guidance has been added here yet.</p><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#5c7590]">Send your question directly to the campus team and they will be able to help.</p><Link href="/submit"><Button variant="outline" className="mt-5 border-[#102a43]/18 text-[#102a43] hover:bg-[#e9ece7]">Submit a request</Button></Link></section>}
       </main>
+
+      {showBackToTop && <Button type="button" size="icon" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="fixed bottom-5 right-4 z-30 h-11 w-11 rounded-full bg-[#102a43] text-white shadow-lg shadow-[#102a43]/20 transition-all hover:-translate-y-0.5 hover:bg-[#173f5f] focus-visible:ring-2 focus-visible:ring-[#b8891d]/60 md:hidden" aria-label="Back to top"><ArrowUp className="h-5 w-5" /></Button>}
 
       <Dialog open={Boolean(viewerPhoto)} onOpenChange={open => { if (!open) closeViewer(); }}>
         <DialogContent className="max-h-[92vh] max-w-5xl overflow-hidden border-0 bg-[#102a43] p-3 text-white [&_[data-slot=dialog-close]]:!bg-[#d9414e] [&_[data-slot=dialog-close]]:!text-white [&_[data-slot=dialog-close]]:opacity-100 [&_[data-slot=dialog-close]]:shadow-md [&_[data-slot=dialog-close]]:hover:!bg-[#b72e3b] [&_[data-slot=dialog-close]]:focus-visible:ring-2 [&_[data-slot=dialog-close]]:focus-visible:ring-white sm:p-5">

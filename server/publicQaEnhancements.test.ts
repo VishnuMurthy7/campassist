@@ -80,7 +80,12 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('transition-[grid-template-rows,opacity] duration-200 ease-out');
     expect(help).toContain('grid-rows-[1fr] opacity-100');
     expect(help).toContain('grid-rows-[0fr] opacity-0');
-    expect(help).toContain('motion-reduce:transition-none');
+    expect(help).toContain('motion-reduce:animate-none');
+    expect(help).toContain('window.scrollY > 480');
+    expect(help).toContain('window.scrollTo({ top: 0, behavior: "smooth" })');
+    expect(help).toContain('aria-label="Back to top"');
+    expect(help).toContain('md:hidden');
+    expect(help).toContain('hover:-translate-y-0.5 hover:bg-[#173f5f]');
     expect(help).toContain('pushHelpStep');
     expect(help).toContain('campassistHelpStep');
     expect(help).toContain('suppressNextHelpBackRef');
