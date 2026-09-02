@@ -388,8 +388,8 @@ export default function Help() {
                       <div key={question.id} className={`overflow-hidden rounded-xl border transition-colors ${questionId === question.id ? "border-[#b8891d]/35 bg-[#fdfbf4]" : "border-[#102a43]/10"}`}>
                         <button type="button" onClick={() => openQuestion(question.id)} className="flex w-full min-w-0 items-start gap-3 p-4 text-left"><HelpCircle className={`h-5 w-5 shrink-0 ${questionId === question.id ? "text-[#b8891d]" : "text-[#7e97aa]"}`} /><span className="min-w-0 flex-1 break-words text-left font-medium text-[#102a43] [overflow-wrap:anywhere]">{question.question}</span><ChevronRight className={`h-4 w-4 text-[#7e97aa] transition-transform ${questionId === question.id ? "rotate-90" : ""}`} /></button>
                         {questionId === question.id && (
-                          <div className="min-w-0 max-w-full overflow-hidden border-t border-[#b8891d]/15 px-4 py-5 pl-12 text-base font-medium leading-8 text-[#35556f] sm:text-lg sm:leading-9">
-                            <div className="rounded-xl border border-[#3f617d] bg-[#102f4b] p-4 text-white shadow-lg shadow-[#102f4b]/15 sm:p-5">
+                          <div className="min-w-0 max-w-full overflow-hidden border-t border-[#b8891d]/15 px-4 py-4 text-base font-medium leading-8 text-[#35556f] sm:px-6 sm:py-5 sm:text-lg sm:leading-9 lg:pl-12">
+                            <div className="rounded-xl border border-[#3f617d] bg-[#102f4b] p-4 leading-7 text-white shadow-lg shadow-[#102f4b]/15 sm:p-5 sm:leading-8">
                               <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{question.answer}</p>
                             </div>
                             <PhotoGallery question={question} onOpenPhoto={openViewer} />

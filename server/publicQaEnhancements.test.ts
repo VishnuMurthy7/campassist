@@ -60,8 +60,9 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('break-words text-left font-medium');
     expect(help).toContain('whitespace-pre-wrap break-words [overflow-wrap:anywhere]');
     expect(help).toContain('min-w-0 max-w-full overflow-hidden rounded-xl');
-    expect(help).toContain('text-base font-medium leading-8 text-[#35556f] sm:text-lg sm:leading-9');
-    expect(help).toContain('rounded-xl border border-[#3f617d] bg-[#102f4b] p-4 text-white');
+    expect(help).toContain('px-4 py-4 text-base font-medium leading-8 text-[#35556f] sm:px-6 sm:py-5 sm:text-lg sm:leading-9 lg:pl-12');
+    expect(help).toContain('bg-[#102f4b] p-4 leading-7 text-white shadow-lg shadow-[#102f4b]/15 sm:p-5 sm:leading-8');
+    expect(help).toContain('rounded-xl border border-[#3f617d] bg-[#102f4b] p-4 leading-7 text-white');
     expect(help).toContain('shadow-lg shadow-[#102f4b]/15');
     expect(help).toContain('break-words text-xs font-semibold text-[#486581] sm:text-sm [overflow-wrap:anywhere]');
     expect(help).toContain('text-[11px] leading-4 text-[#7e97aa]');

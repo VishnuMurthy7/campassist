@@ -5193,4 +5193,10 @@
 - [x] Ensure answer text and request actions remain readable in the new theme.
 - [x] Make mobile back navigation return through the previous help selection step.
 - [x] Add regression coverage and verify mobile and desktop behavior.
-- [ ] Save a release checkpoint for the Q&A theme and navigation update.
+- [x] Save a release checkpoint for the Q&A theme and navigation update.
+
+## Navy answer mobile readability
+- [x] Adjust white answer text line height for comfortable mobile reading.
+- [x] Adjust navy answer panel padding responsively for mobile and desktop.
+- [x] Add regression coverage and verify mobile and desktop readability.
+- [ ] Save a release checkpoint for the navy answer readability refinement.
