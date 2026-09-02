@@ -381,9 +381,14 @@ export default function Help() {
               <aside className="min-w-0 rounded-2xl bg-[#102a43] p-6 text-white"><p className="text-xs font-bold uppercase tracking-[.14em] text-[#e8c569]">Now exploring</p><h2 className="mt-2 font-serif text-3xl font-semibold">{selectedSubcategory?.name}</h2><p className="mt-4 text-sm leading-6 text-white/70">Select the question that best reflects what you need to know.</p><div className="mt-8 border-t border-white/15 pt-5"><p className="text-sm font-medium text-[#e8c569]">No answer fits?</p><Link href="/submit"><Button variant="outline" className="mt-3 w-full border-white/20 bg-white/10 text-white hover:bg-white hover:text-[#102a43]">Submit a request <MessageSquarePlus className="ml-2 h-4 w-4" /></Button></Link></div></aside>
               <div className="min-w-0 overflow-hidden rounded-2xl border border-[#102a43]/10 bg-white p-5 sm:p-7">
                 <h3 className="font-serif text-2xl font-semibold">Common questions</h3>
-                <div className="mt-5 space-y-3">
+                <div className="mt-5 space-y-3" aria-busy={questionsLoading} aria-live="polite">
                   {questionsLoading
-                    ? Array.from({ length: 3 }).map((_, i) => <div className="h-16 animate-pulse rounded-xl bg-[#e9ece7]" key={i} />)
+                    ? Array.from({ length: 3 }).map((_, i) => (
+                      <div className="min-w-0 rounded-xl border border-[#102a43]/10 bg-[#f8faf9] p-4" key={i} aria-hidden="true">
+                        <div className="flex min-w-0 items-center gap-3"><div className="h-5 w-5 shrink-0 animate-pulse rounded-full bg-[#dce5e8] motion-reduce:animate-none" /><div className="h-4 min-w-0 flex-1 animate-pulse rounded-full bg-[#dce5e8] motion-reduce:animate-none" /></div>
+                        <div className="mt-4 space-y-2 pl-8"><div className="h-3 w-full animate-pulse rounded-full bg-[#e3eaeb] motion-reduce:animate-none" /><div className="h-3 w-4/5 animate-pulse rounded-full bg-[#e3eaeb] motion-reduce:animate-none" /></div>
+                      </div>
+                    ))
                     : questions?.map(question => (
                       <div key={question.id} className={`overflow-hidden rounded-xl border transition-colors ${questionId === question.id ? "border-[#b8891d]/35 bg-[#fdfbf4]" : "border-[#102a43]/10"}`}>
                         <button type="button" onClick={() => openQuestion(question.id)} className="flex w-full min-w-0 items-start gap-3 p-4 text-left"><HelpCircle className={`h-5 w-5 shrink-0 ${questionId === question.id ? "text-[#b8891d]" : "text-[#7e97aa]"}`} /><span className="min-w-0 flex-1 break-words text-left font-medium text-[#102a43] [overflow-wrap:anywhere]">{question.question}</span><ChevronRight className={`h-4 w-4 text-[#7e97aa] transition-transform ${questionId === question.id ? "rotate-90" : ""}`} /></button>

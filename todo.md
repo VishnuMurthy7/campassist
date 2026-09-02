@@ -5199,4 +5199,10 @@
 - [x] Adjust white answer text line height for comfortable mobile reading.
 - [x] Adjust navy answer panel padding responsively for mobile and desktop.
 - [x] Add regression coverage and verify mobile and desktop readability.
-- [ ] Save a release checkpoint for the navy answer readability refinement.
+- [x] Save a release checkpoint for the navy answer readability refinement.
+
+## Q&A loading skeleton
+- [x] Add a subtle animated skeleton while Q&A content is loading.
+- [x] Keep the loading layout stable and responsive.
+- [x] Add regression coverage and verify the loading state.
+- [ ] Save a release checkpoint for the Q&A loading skeleton.

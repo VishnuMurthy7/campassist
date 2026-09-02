@@ -59,6 +59,10 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('w-full min-w-0 items-start gap-3 p-4 text-left');
     expect(help).toContain('break-words text-left font-medium');
     expect(help).toContain('whitespace-pre-wrap break-words [overflow-wrap:anywhere]');
+    expect(help).toContain('aria-busy={questionsLoading} aria-live="polite"');
+    expect(help).toContain('min-w-0 rounded-xl border border-[#102a43]/10 bg-[#f8faf9] p-4');
+    expect(help).toContain('animate-pulse rounded-full bg-[#dce5e8] motion-reduce:animate-none');
+    expect(help).toContain('animate-pulse rounded-full bg-[#e3eaeb] motion-reduce:animate-none');
     expect(help).toContain('min-w-0 max-w-full overflow-hidden rounded-xl');
     expect(help).toContain('px-4 py-4 text-base font-medium leading-8 text-[#35556f] sm:px-6 sm:py-5 sm:text-lg sm:leading-9 lg:pl-12');
     expect(help).toContain('bg-[#102f4b] p-4 leading-7 text-white shadow-lg shadow-[#102f4b]/15 sm:p-5 sm:leading-8');
