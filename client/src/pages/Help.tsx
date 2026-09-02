@@ -10,6 +10,7 @@ import {
   ImageIcon,
   MessageSquarePlus,
   Minus,
+  Search,
   Plus,
   RotateCcw,
 } from "lucide-react";
@@ -100,6 +101,7 @@ export default function Help() {
   const [questionId, setQuestionId] = useState<number | null>(null);
   const [relatedExpanded, setRelatedExpanded] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [questionSearch, setQuestionSearch] = useState("");
   const [viewerPhoto, setViewerPhoto] = useState<{ imageUrl: string; alt: string } | null>(null);
   const [viewerZoom, setViewerZoom] = useState(MIN_ZOOM);
   const [viewerPosition, setViewerPosition] = useState({ x: 0, y: 0 });
@@ -292,6 +294,7 @@ export default function Help() {
     setSubcategoryId(null);
     setQuestionId(null);
     setRelatedExpanded(false);
+    setQuestionSearch("");
     setViewerPhoto(null);
     resetViewerTransform();
   };
@@ -301,6 +304,7 @@ export default function Help() {
     setSubcategoryId(id);
     setQuestionId(null);
     setRelatedExpanded(false);
+    setQuestionSearch("");
     setViewerPhoto(null);
     resetViewerTransform();
   };
@@ -331,6 +335,8 @@ export default function Help() {
     || (Boolean(categoryId) && !subcategoryId && !subcategoriesLoading && subcategories?.length === 0)
     || (Boolean(subcategoryId) && !questionsLoading && questions?.length === 0);
   const zoomPercent = Math.round(viewerZoom * 100);
+  const normalizedQuestionSearch = questionSearch.trim().toLowerCase();
+  const filteredQuestions = questions?.filter(question => !normalizedQuestionSearch || `${question.question} ${question.answer}`.toLowerCase().includes(normalizedQuestionSearch)) ?? [];
 
   return (
     <PublicLayout>
@@ -390,6 +396,7 @@ export default function Help() {
               <aside className="min-w-0 rounded-2xl bg-[#102a43] p-6 text-white"><p className="text-xs font-bold uppercase tracking-[.14em] text-[#e8c569]">Now exploring</p><h2 className="mt-2 font-serif text-3xl font-semibold">{selectedSubcategory?.name}</h2><p className="mt-4 text-sm leading-6 text-white/70">Select the question that best reflects what you need to know.</p><div className="mt-8 border-t border-white/15 pt-5"><p className="text-sm font-medium text-[#e8c569]">No answer fits?</p><Link href="/submit"><Button variant="outline" className="mt-3 w-full border-white/20 bg-white/10 text-white hover:bg-white hover:text-[#102a43]">Submit a request <MessageSquarePlus className="ml-2 h-4 w-4" /></Button></Link></div></aside>
               <div className="min-w-0 overflow-hidden rounded-2xl border border-[#102a43]/10 bg-white p-5 sm:p-7">
                 <h3 className="font-serif text-2xl font-semibold">Common questions</h3>
+                <div className="relative mt-5"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7e97aa]" /><input type="search" value={questionSearch} onChange={event => setQuestionSearch(event.target.value)} placeholder="Search questions or answers" aria-label="Search questions or answers" className="w-full min-w-0 rounded-xl border border-[#102a43]/12 bg-[#f8faf9] py-3 pl-10 pr-4 text-sm text-[#102a43] outline-none transition-colors placeholder:text-[#8aa0b1] focus:border-[#b8891d]/55 focus:ring-2 focus:ring-[#b8891d]/15" /></div>
                 <div className="mt-5 space-y-3" aria-busy={questionsLoading} aria-live="polite">
                   {questionsLoading
                     ? Array.from({ length: 3 }).map((_, i) => (
@@ -398,7 +405,7 @@ export default function Help() {
                         <div className="mt-4 space-y-2 pl-8"><div className="h-3 w-full animate-pulse rounded-full bg-[#e3eaeb] motion-reduce:animate-none" /><div className="h-3 w-4/5 animate-pulse rounded-full bg-[#e3eaeb] motion-reduce:animate-none" /></div>
                       </div>
                     ))
-                    : questions?.map(question => (
+                    : filteredQuestions.length > 0 ? filteredQuestions.map(question => (
                       <div key={question.id} className={`overflow-hidden rounded-xl border transition-colors ${questionId === question.id ? "border-[#b8891d]/35 bg-[#fdfbf4]" : "border-[#102a43]/10"}`}>
                         <button type="button" onClick={() => openQuestion(question.id)} className="flex w-full min-w-0 items-start gap-3 p-4 text-left"><HelpCircle className={`h-5 w-5 shrink-0 ${questionId === question.id ? "text-[#b8891d]" : "text-[#7e97aa]"}`} /><span className="min-w-0 flex-1 break-words text-left font-medium text-[#102a43] [overflow-wrap:anywhere]">{question.question}</span><ChevronRight className={`h-4 w-4 text-[#7e97aa] transition-transform ${questionId === question.id ? "rotate-90" : ""}`} /></button>
                         {questionId === question.id && (
@@ -429,7 +436,7 @@ export default function Help() {
                           </div>
                         )}
                       </div>
-                    ))}
+                    )) : <div className="rounded-xl border border-dashed border-[#102a43]/12 bg-[#f8faf9] px-4 py-8 text-center"><p className="font-serif text-lg font-semibold text-[#102a43]">No matching questions</p><p className="mt-1 text-sm text-[#5c7590]">Try a different keyword or search phrase.</p></div>}
                 </div>
               </div>
             </div>
@@ -440,7 +447,7 @@ export default function Help() {
         {!guidanceError && guidanceEmpty && <section className="mt-8 rounded-2xl border border-dashed border-[#102a43]/18 bg-white p-7 text-center"><p className="font-serif text-2xl font-semibold text-[#102a43]">No guidance has been added here yet.</p><p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#5c7590]">Send your question directly to the campus team and they will be able to help.</p><Link href="/submit"><Button variant="outline" className="mt-5 border-[#102a43]/18 text-[#102a43] hover:bg-[#e9ece7]">Submit a request</Button></Link></section>}
       </main>
 
-      {showBackToTop && <Button type="button" size="icon" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="fixed bottom-5 right-4 z-30 h-11 w-11 rounded-full bg-[#102a43] text-white shadow-lg shadow-[#102a43]/20 transition-all hover:-translate-y-0.5 hover:bg-[#173f5f] focus-visible:ring-2 focus-visible:ring-[#b8891d]/60 md:hidden" aria-label="Back to top"><ArrowUp className="h-5 w-5" /></Button>}
+      <Button type="button" size="icon" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className={`fixed bottom-5 right-4 z-30 h-11 w-11 rounded-full bg-[#102a43] text-white shadow-lg shadow-[#102a43]/20 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[#173f5f] focus-visible:ring-2 focus-visible:ring-[#b8891d]/60 motion-reduce:transition-none md:hidden ${showBackToTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"}`} aria-label="Back to top" aria-hidden={!showBackToTop} tabIndex={showBackToTop ? 0 : -1}><ArrowUp className="h-5 w-5" /></Button>
 
       <Dialog open={Boolean(viewerPhoto)} onOpenChange={open => { if (!open) closeViewer(); }}>
         <DialogContent className="max-h-[92vh] max-w-5xl overflow-hidden border-0 bg-[#102a43] p-3 text-white [&_[data-slot=dialog-close]]:!bg-[#d9414e] [&_[data-slot=dialog-close]]:!text-white [&_[data-slot=dialog-close]]:opacity-100 [&_[data-slot=dialog-close]]:shadow-md [&_[data-slot=dialog-close]]:hover:!bg-[#b72e3b] [&_[data-slot=dialog-close]]:focus-visible:ring-2 [&_[data-slot=dialog-close]]:focus-visible:ring-white sm:p-5">

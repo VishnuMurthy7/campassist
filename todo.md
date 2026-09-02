@@ -5212,4 +5212,12 @@
 - [x] Show it only after meaningful downward scrolling and hide it near the top.
 - [x] Return smoothly to the top when activated and keep it accessible.
 - [x] Add regression coverage and verify responsive scrolling behavior.
-- [ ] Save a release checkpoint for the Back to top control.
+- [x] Save a release checkpoint for the Back to top control.
+
+## Back to top transition and Q&A quick search
+- [x] Add fade-in and fade-out transitions to the mobile Back to top button.
+- [x] Add a responsive quick-search field above the Q&A list.
+- [x] Filter Q&As by question and answer text without changing stored data.
+- [x] Preserve loading, empty, and responsive states for the filtered list.
+- [x] Add regression coverage and verify both features.
+- [ ] Save a release checkpoint for the Back to top and Q&A search update.
