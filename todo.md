@@ -5220,4 +5220,12 @@
 - [x] Filter Q&As by question and answer text without changing stored data.
 - [x] Preserve loading, empty, and responsive states for the filtered list.
 - [x] Add regression coverage and verify both features.
-- [ ] Save a release checkpoint for the Back to top and Q&A search update.
+- [x] Save a release checkpoint for the Back to top and Q&A search update.
+
+## Help-flow Back navigation fix
+- [x] Prevent Back from exiting the app while navigating inside the public help flow.
+- [x] Make Back from an open question return to its Area, then to its Topic.
+- [x] Support mobile gestures, browser Back, and Android system Back consistently.
+- [x] Preserve image-viewer Back behavior and the normal app exit behavior outside the help flow.
+- [x] Add regression coverage and verify the navigation boundary.
+- [ ] Save a release checkpoint for the Back-navigation fix.

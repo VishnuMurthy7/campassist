@@ -99,6 +99,9 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('pushHelpStep');
     expect(help).toContain('campassistHelpStep');
     expect(help).toContain('suppressNextHelpBackRef');
+    expect(help).toContain('viewerBackNavigationRef');
+    expect(help).toContain('const wasProgrammaticBack = viewerBackNavigationRef.current;');
+    expect(help).toContain('if (wasProgrammaticBack) suppressNextHelpBackRef.current = true;');
     expect(help).toContain('window.addEventListener("popstate", handleHelpBack)');
     expect(help).not.toContain('target="_blank"');
   });

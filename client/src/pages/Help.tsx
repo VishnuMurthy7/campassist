@@ -106,6 +106,7 @@ export default function Help() {
   const [viewerZoom, setViewerZoom] = useState(MIN_ZOOM);
   const [viewerPosition, setViewerPosition] = useState({ x: 0, y: 0 });
   const viewerOpenRef = useRef(false);
+  const viewerBackNavigationRef = useRef(false);
   const suppressNextHelpBackRef = useRef(false);
   const pointerMapRef = useRef(new Map<number, { x: number; y: number }>());
   const dragRef = useRef<{ pointerId: number; x: number; y: number } | null>(null);
@@ -140,8 +141,10 @@ export default function Help() {
       );
     }
     const closeOnBack = () => {
+      const wasProgrammaticBack = viewerBackNavigationRef.current;
+      viewerBackNavigationRef.current = false;
       viewerOpenRef.current = false;
-      suppressNextHelpBackRef.current = true;
+      if (wasProgrammaticBack) suppressNextHelpBackRef.current = true;
       setViewerPhoto(null);
       resetViewerTransform();
     };
@@ -178,7 +181,10 @@ export default function Help() {
     pointerMapRef.current.clear();
     dragRef.current = null;
     pinchDistanceRef.current = null;
-    if (shouldUseBack) window.history.back();
+    if (shouldUseBack) {
+      viewerBackNavigationRef.current = true;
+      window.history.back();
+    }
   };
 
   const openViewer = (photo: Photo, index: number, questionText: string) => {

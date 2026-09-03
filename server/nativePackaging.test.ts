@@ -24,6 +24,15 @@ describe("native Android packaging", () => {
     expect(layout).toContain("not available on phones or tablets");
   });
 
+  it("lets Android system Back navigate WebView history before exiting", () => {
+    const activity = fromRoot("../android/app/src/main/java/space/manus/campassist/MainActivity.java");
+
+    expect(activity).toContain("public void onBackPressed()");
+    expect(activity).toContain("webView.canGoBack()");
+    expect(activity).toContain("webView.goBack()");
+    expect(activity).toContain("super.onBackPressed()");
+  });
+
   it("downloads the verified Android APK from the public install control while preserving browser guidance elsewhere", () => {
     const installControl = fromRoot("../client/src/components/InstallCampAssist.tsx");
 
