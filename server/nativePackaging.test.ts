@@ -27,16 +27,18 @@ describe("native Android packaging", () => {
   it("lets Android system Back navigate WebView history before exiting", () => {
     const activity = fromRoot("../android/app/src/main/java/space/manus/campassist/MainActivity.java");
 
-    expect(activity).toContain("public void onBackPressed()");
+    expect(activity).toContain("OnBackPressedCallback");
+    expect(activity).toContain("getOnBackPressedDispatcher().addCallback");
+    expect(activity).toContain("handleOnBackPressed()");
     expect(activity).toContain("webView.canGoBack()");
     expect(activity).toContain("webView.goBack()");
-    expect(activity).toContain("super.onBackPressed()");
+    expect(activity).toContain("finish()");
   });
 
   it("downloads the verified Android APK from the public install control while preserving browser guidance elsewhere", () => {
     const installControl = fromRoot("../client/src/components/InstallCampAssist.tsx");
 
-    expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/campassist-android-transparent-logo_65de60eb.apk"');
+    expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/app-debug_26d219f2.apk"');
     expect(installControl).toContain("/Android/i.test(navigator.userAgent)");
     expect(installControl).toContain("window.location.assign(ANDROID_APK_URL)");
     expect(installControl).toContain("CampAssist works in any modern browser");

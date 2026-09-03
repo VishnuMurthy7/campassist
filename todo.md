@@ -5228,4 +5228,11 @@
 - [x] Support mobile gestures, browser Back, and Android system Back consistently.
 - [x] Preserve image-viewer Back behavior and the normal app exit behavior outside the help flow.
 - [x] Add regression coverage and verify the navigation boundary.
-- [ ] Save a release checkpoint for the Back-navigation fix.
+- [x] Save a release checkpoint for the Back-navigation fix.
+
+## Installed Android Back navigation fix
+- [x] Handle Android native Back events inside the installed app before app exit.
+- [x] Route native Back through the WebView history for Question → Area → Topic navigation.
+- [x] Preserve normal app exit behavior when no in-app history exists.
+- [x] Add Android/native regression coverage and rebuild the APK.
+- [ ] Save a release checkpoint for the installed-app Back fix.
