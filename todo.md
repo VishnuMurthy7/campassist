@@ -5244,4 +5244,11 @@
 - [x] Cache previously loaded Q&A content for offline reading and provide a clear cached-content fallback.
 - [x] Rename the installed Android app/APK label to “campassist”.
 - [x] Add regression coverage, rebuild the APK, and verify all requested flows.
-- [ ] Save a release checkpoint for these Android and Q&A improvements.
+- [x] Save a release checkpoint for these Android and Q&A improvements.
+
+## Q&A pull to refresh
+- [x] Add a mobile pull-to-refresh gesture scoped to the Q&A list.
+- [x] Refresh live Q&A data and update the offline cache when triggered.
+- [x] Show clear pull and refreshing feedback without losing search state.
+- [x] Add regression coverage and verify touch, keyboard, and responsive behavior.
+- [ ] Save a release checkpoint for the Q&A pull-to-refresh update.

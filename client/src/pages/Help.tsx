@@ -13,6 +13,7 @@ import {
   Search,
   Plus,
   RotateCcw,
+  RefreshCw,
 } from "lucide-react";
 import { Link } from "wouter";
 import { useEffect, useRef, useState } from "react";
@@ -102,6 +103,9 @@ export default function Help() {
   const [relatedExpanded, setRelatedExpanded] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [questionSearch, setQuestionSearch] = useState("");
+  const [isRefreshingQuestions, setIsRefreshingQuestions] = useState(false);
+  const [pullDistance, setPullDistance] = useState(0);
+  const pullStartYRef = useRef<number | null>(null);
   const [viewerPhoto, setViewerPhoto] = useState<{ imageUrl: string; alt: string } | null>(null);
   const [viewerZoom, setViewerZoom] = useState(MIN_ZOOM);
   const [viewerPosition, setViewerPosition] = useState({ x: 0, y: 0 });
@@ -121,7 +125,7 @@ export default function Help() {
     { collegeId: college?.id ?? 0, categoryId: categoryId ?? 0 },
     { enabled: enabled && Boolean(categoryId) },
   );
-  const { data: questions, isLoading: questionsLoading, isError: questionsError } = trpc.catalog.questions.useQuery(
+  const { data: questions, isLoading: questionsLoading, isError: questionsError, refetch: refetchQuestions } = trpc.catalog.questions.useQuery(
     { collegeId: college?.id ?? 0, subcategoryId: subcategoryId ?? 0 },
     { enabled: enabled && Boolean(subcategoryId) },
   );
@@ -269,6 +273,38 @@ export default function Help() {
     } catch {
       // The pointer may already have been released by the browser.
     }
+  };
+
+  const refreshQuestions = async () => {
+    if (!subcategoryId || isRefreshingQuestions) return;
+    setIsRefreshingQuestions(true);
+    setPullDistance(0);
+    try {
+      await refetchQuestions();
+    } finally {
+      setIsRefreshingQuestions(false);
+    }
+  };
+
+  const handleQuestionListTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (window.scrollY <= 0 && !questionsLoading && !isRefreshingQuestions) {
+      pullStartYRef.current = event.touches[0]?.clientY ?? null;
+    }
+  };
+
+  const handleQuestionListTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (pullStartYRef.current === null) return;
+    const distance = Math.max(0, Math.min(96, (event.touches[0]?.clientY ?? 0) - pullStartYRef.current));
+    if (distance > 0) {
+      event.preventDefault();
+      setPullDistance(distance);
+    }
+  };
+
+  const handleQuestionListTouchEnd = () => {
+    if (pullDistance >= 64) void refreshQuestions();
+    pullStartYRef.current = null;
+    if (pullDistance < 64) setPullDistance(0);
   };
 
   const handleViewerWheel = (event: React.WheelEvent<HTMLDivElement>) => {
@@ -431,7 +467,24 @@ export default function Help() {
                 <h3 className="font-serif text-2xl font-semibold">Common questions</h3>
                 {showingCachedQuestions && <p className="mt-2 rounded-lg border border-[#b8891d]/20 bg-[#fff8e5] px-3 py-2 text-xs leading-5 text-[#684f18]" role="status">Showing saved answers. Reconnect to refresh this guide.</p>}
                 <div className="relative mt-5"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7e97aa]" /><input type="search" value={questionSearch} onChange={event => setQuestionSearch(event.target.value)} placeholder="Search questions or answers" aria-label="Search questions or answers" className="w-full min-w-0 rounded-xl border border-[#102a43]/12 bg-[#f8faf9] py-3 pl-10 pr-4 text-sm text-[#102a43] outline-none transition-colors placeholder:text-[#8aa0b1] focus:border-[#b8891d]/55 focus:ring-2 focus:ring-[#b8891d]/15" /></div>
-                <div className="mt-5 space-y-3" aria-busy={questionsLoading} aria-live="polite">
+                <div
+                  className="relative mt-5 overscroll-y-contain space-y-3"
+                  aria-busy={questionsLoading || isRefreshingQuestions}
+                  aria-live="polite"
+                  onTouchStart={handleQuestionListTouchStart}
+                  onTouchMove={handleQuestionListTouchMove}
+                  onTouchEnd={handleQuestionListTouchEnd}
+                  onTouchCancel={handleQuestionListTouchEnd}
+                >
+                  <div
+                    className={`flex items-center justify-center gap-2 overflow-hidden text-xs font-semibold text-[#5c7590] transition-[height,opacity] duration-200 motion-reduce:transition-none ${pullDistance || isRefreshingQuestions ? "h-9 opacity-100" : "h-0 opacity-0"}`}
+                    style={{ height: pullDistance ? `${Math.max(36, pullDistance * 0.45)}px` : undefined }}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 text-[#b8891d] ${isRefreshingQuestions ? "animate-spin" : ""} motion-reduce:animate-none`} />
+                    {isRefreshingQuestions ? "Refreshing answers…" : pullDistance >= 64 ? "Release to refresh" : "Pull to refresh"}
+                  </div>
                   {questionsLoading && !availableQuestions
                     ? Array.from({ length: 3 }).map((_, i) => (
                       <div className="min-w-0 rounded-xl border border-[#102a43]/10 bg-[#f8faf9] p-4" key={i} aria-hidden="true">

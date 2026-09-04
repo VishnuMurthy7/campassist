@@ -59,7 +59,7 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('w-full min-w-0 items-start gap-3 p-4 text-left');
     expect(help).toContain('break-words text-left font-medium');
     expect(help).toContain('whitespace-pre-wrap break-words [overflow-wrap:anywhere]');
-    expect(help).toContain('aria-busy={questionsLoading} aria-live="polite"');
+    expect(help).toContain('aria-busy={questionsLoading || isRefreshingQuestions}');
     expect(help).toContain('min-w-0 rounded-xl border border-[#102a43]/10 bg-[#f8faf9] p-4');
     expect(help).toContain('animate-pulse rounded-full bg-[#dce5e8] motion-reduce:animate-none');
     expect(help).toContain('animate-pulse rounded-full bg-[#e3eaeb] motion-reduce:animate-none');
@@ -92,6 +92,17 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('window.localStorage.setItem(questionCacheKey, JSON.stringify(questions))');
     expect(help).toContain('Showing saved answers. Reconnect to refresh this guide.');
     expect(help).toContain('if (id !== null) setQuestionSearch("")');
+    expect(help).toContain('const [isRefreshingQuestions, setIsRefreshingQuestions] = useState(false);');
+    expect(help).toContain('const [pullDistance, setPullDistance] = useState(0);');
+    expect(help).toContain('const pullStartYRef = useRef<number | null>(null);');
+    expect(help).toContain('await refetchQuestions();');
+    expect(help).toContain('onTouchStart={handleQuestionListTouchStart}');
+    expect(help).toContain('onTouchMove={handleQuestionListTouchMove}');
+    expect(help).toContain('onTouchEnd={handleQuestionListTouchEnd}');
+    expect(help).toContain('pullDistance >= 64');
+    expect(help).toContain('Release to refresh');
+    expect(help).toContain('Refreshing answers…');
+    expect(help).toContain('overscroll-y-contain');
     expect(help).toContain('window.scrollY > 480');
     expect(help).toContain('window.scrollTo({ top: 0, behavior: "smooth" })');
     expect(help).toContain('aria-label="Back to top"');

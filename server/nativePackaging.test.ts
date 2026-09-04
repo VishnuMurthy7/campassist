@@ -52,7 +52,7 @@ describe("native Android packaging", () => {
   it("downloads the verified Android APK from the public install control while preserving browser guidance elsewhere", () => {
     const installControl = fromRoot("../client/src/components/InstallCampAssist.tsx");
 
-    expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/app-debug_7dc8502e.apk"');
+    expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/app-debug_456cd03c.apk"');
     expect(installControl).toContain("/Android/i.test(navigator.userAgent)");
     expect(installControl).toContain("window.location.assign(ANDROID_APK_URL)");
     expect(installControl).toContain("CampAssist works in any modern browser");
