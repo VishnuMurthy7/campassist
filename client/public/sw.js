@@ -1,5 +1,11 @@
-const CACHE_NAME = "campassist-public-v2";
+const CACHE_NAME = "campassist-public-v3";
 const APP_SHELL = ["/", "/manifest.webmanifest"];
+const PUBLIC_CATALOG_PATHS = new Set([
+  "/api/trpc/catalog.categories",
+  "/api/trpc/catalog.subcategories",
+  "/api/trpc/catalog.questions",
+  "/api/trpc/catalog.relatedQuestions",
+]);
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -19,7 +25,26 @@ self.addEventListener("fetch", event => {
   const { request } = event;
   const url = new URL(request.url);
 
-  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) {
+  if (request.method !== "GET" || url.origin !== self.location.origin) {
+    return;
+  }
+
+  if (PUBLIC_CATALOG_PATHS.has(url.pathname)) {
+    event.respondWith(
+      fetch(request)
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith("/api/")) {
     return;
   }
 

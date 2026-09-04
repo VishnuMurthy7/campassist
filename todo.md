@@ -5235,4 +5235,13 @@
 - [x] Route native Back through the WebView history for Question → Area → Topic navigation.
 - [x] Preserve normal app exit behavior when no in-app history exists.
 - [x] Add Android/native regression coverage and rebuild the APK.
-- [ ] Save a release checkpoint for the installed-app Back fix.
+- [x] Save a release checkpoint for the installed-app Back fix.
+
+## Android exit, Q&A persistence, offline cache, and app naming
+- [x] Show “Press back again to exit” on the first Android Back attempt from the main screen.
+- [x] Exit the Android app only when Back is pressed again within the confirmation window.
+- [x] Preserve Q&A search and filter state when returning to the Q&A list.
+- [x] Cache previously loaded Q&A content for offline reading and provide a clear cached-content fallback.
+- [x] Rename the installed Android app/APK label to “campassist”.
+- [x] Add regression coverage, rebuild the APK, and verify all requested flows.
+- [ ] Save a release checkpoint for these Android and Q&A improvements.

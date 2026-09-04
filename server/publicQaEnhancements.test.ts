@@ -87,6 +87,11 @@ describe("public Q&A enhancements", () => {
     expect(help).toContain('type="search"');
     expect(help).toContain('aria-label="Search questions or answers"');
     expect(help).toContain('No matching questions');
+    expect(help).toContain('campassist:questions:${college.id}:${subcategoryId}');
+    expect(help).toContain('window.localStorage.getItem(questionCacheKey)');
+    expect(help).toContain('window.localStorage.setItem(questionCacheKey, JSON.stringify(questions))');
+    expect(help).toContain('Showing saved answers. Reconnect to refresh this guide.');
+    expect(help).toContain('if (id !== null) setQuestionSearch("")');
     expect(help).toContain('window.scrollY > 480');
     expect(help).toContain('window.scrollTo({ top: 0, behavior: "smooth" })');
     expect(help).toContain('aria-label="Back to top"');

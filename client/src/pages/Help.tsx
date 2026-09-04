@@ -129,6 +129,31 @@ export default function Help() {
     { collegeId: college?.id ?? 0, questionId: questionId ?? 0 },
     { enabled: enabled && Boolean(questionId) },
   );
+  const [cachedQuestions, setCachedQuestions] = useState<typeof questions>(undefined);
+  const questionCacheKey = college?.id && subcategoryId ? `campassist:questions:${college.id}:${subcategoryId}` : null;
+
+  useEffect(() => {
+    if (!questionCacheKey) {
+      setCachedQuestions(undefined);
+      return;
+    }
+    try {
+      const raw = window.localStorage.getItem(questionCacheKey);
+      setCachedQuestions(raw ? JSON.parse(raw) : undefined);
+    } catch {
+      setCachedQuestions(undefined);
+    }
+  }, [questionCacheKey]);
+
+  useEffect(() => {
+    if (!questionCacheKey || !questions) return;
+    try {
+      window.localStorage.setItem(questionCacheKey, JSON.stringify(questions));
+      setCachedQuestions(questions);
+    } catch {
+      // Offline cache is best effort when storage is unavailable or full.
+    }
+  }, [questionCacheKey, questions]);
 
   useEffect(() => {
     if (!viewerPhoto) return;
@@ -310,7 +335,7 @@ export default function Help() {
     setSubcategoryId(id);
     setQuestionId(null);
     setRelatedExpanded(false);
-    setQuestionSearch("");
+    if (id !== null) setQuestionSearch("");
     setViewerPhoto(null);
     resetViewerTransform();
   };
@@ -336,13 +361,15 @@ export default function Help() {
 
   const selectedCategory = categories?.find(item => item.id === categoryId);
   const selectedSubcategory = subcategories?.find(item => item.id === subcategoryId);
-  const guidanceError = categoriesError || (Boolean(categoryId) && subcategoriesError) || (Boolean(subcategoryId) && questionsError);
+  const availableQuestions = questions ?? cachedQuestions;
+  const showingCachedQuestions = !questions && Boolean(cachedQuestions?.length);
+  const guidanceError = categoriesError || (Boolean(categoryId) && subcategoriesError) || (Boolean(subcategoryId) && questionsError && !showingCachedQuestions);
   const guidanceEmpty = (!categoriesLoading && categories?.length === 0)
     || (Boolean(categoryId) && !subcategoryId && !subcategoriesLoading && subcategories?.length === 0)
-    || (Boolean(subcategoryId) && !questionsLoading && questions?.length === 0);
+    || (Boolean(subcategoryId) && !questionsLoading && !availableQuestions?.length);
   const zoomPercent = Math.round(viewerZoom * 100);
   const normalizedQuestionSearch = questionSearch.trim().toLowerCase();
-  const filteredQuestions = questions?.filter(question => !normalizedQuestionSearch || `${question.question} ${question.answer}`.toLowerCase().includes(normalizedQuestionSearch)) ?? [];
+  const filteredQuestions = availableQuestions?.filter(question => !normalizedQuestionSearch || `${question.question} ${question.answer}`.toLowerCase().includes(normalizedQuestionSearch)) ?? [];
 
   return (
     <PublicLayout>
@@ -402,9 +429,10 @@ export default function Help() {
               <aside className="min-w-0 rounded-2xl bg-[#102a43] p-6 text-white"><p className="text-xs font-bold uppercase tracking-[.14em] text-[#e8c569]">Now exploring</p><h2 className="mt-2 font-serif text-3xl font-semibold">{selectedSubcategory?.name}</h2><p className="mt-4 text-sm leading-6 text-white/70">Select the question that best reflects what you need to know.</p><div className="mt-8 border-t border-white/15 pt-5"><p className="text-sm font-medium text-[#e8c569]">No answer fits?</p><Link href="/submit"><Button variant="outline" className="mt-3 w-full border-white/20 bg-white/10 text-white hover:bg-white hover:text-[#102a43]">Submit a request <MessageSquarePlus className="ml-2 h-4 w-4" /></Button></Link></div></aside>
               <div className="min-w-0 overflow-hidden rounded-2xl border border-[#102a43]/10 bg-white p-5 sm:p-7">
                 <h3 className="font-serif text-2xl font-semibold">Common questions</h3>
+                {showingCachedQuestions && <p className="mt-2 rounded-lg border border-[#b8891d]/20 bg-[#fff8e5] px-3 py-2 text-xs leading-5 text-[#684f18]" role="status">Showing saved answers. Reconnect to refresh this guide.</p>}
                 <div className="relative mt-5"><Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7e97aa]" /><input type="search" value={questionSearch} onChange={event => setQuestionSearch(event.target.value)} placeholder="Search questions or answers" aria-label="Search questions or answers" className="w-full min-w-0 rounded-xl border border-[#102a43]/12 bg-[#f8faf9] py-3 pl-10 pr-4 text-sm text-[#102a43] outline-none transition-colors placeholder:text-[#8aa0b1] focus:border-[#b8891d]/55 focus:ring-2 focus:ring-[#b8891d]/15" /></div>
                 <div className="mt-5 space-y-3" aria-busy={questionsLoading} aria-live="polite">
-                  {questionsLoading
+                  {questionsLoading && !availableQuestions
                     ? Array.from({ length: 3 }).map((_, i) => (
                       <div className="min-w-0 rounded-xl border border-[#102a43]/10 bg-[#f8faf9] p-4" key={i} aria-hidden="true">
                         <div className="flex min-w-0 items-center gap-3"><div className="h-5 w-5 shrink-0 animate-pulse rounded-full bg-[#dce5e8] motion-reduce:animate-none" /><div className="h-4 min-w-0 flex-1 animate-pulse rounded-full bg-[#dce5e8] motion-reduce:animate-none" /></div>

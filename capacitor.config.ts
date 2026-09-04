@@ -2,7 +2,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
   appId: "space.manus.campassist",
-  appName: "CampAssist",
+  appName: "campassist",
   webDir: "dist/public",
   server: {
     url: "https://campassist-3jxcx4fk.manus.space",
