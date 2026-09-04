@@ -9,7 +9,6 @@ type BeforeInstallPromptEvent = Event & {
 };
 
 const ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/app-debug_456cd03c.apk";
-const ANDROID_APK_FILENAME = "campassist.apk";
 
 export function InstallCampAssist() {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
@@ -35,13 +34,7 @@ export function InstallCampAssist() {
 
   const install = async () => {
     if (isAndroid) {
-      const download = document.createElement("a");
-      download.href = ANDROID_APK_URL;
-      download.download = ANDROID_APK_FILENAME;
-      download.rel = "noopener";
-      document.body.appendChild(download);
-      download.click();
-      download.remove();
+      window.location.assign(ANDROID_APK_URL);
       return;
     }
 

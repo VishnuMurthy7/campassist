@@ -5251,9 +5251,4 @@
 - [x] Refresh live Q&A data and update the offline cache when triggered.
 - [x] Show clear pull and refreshing feedback without losing search state.
 - [x] Add regression coverage and verify touch, keyboard, and responsive behavior.
-- [x] Save a release checkpoint for the Q&A pull-to-refresh update.
-
-## Android download filename
-- [x] Make the website download the APK with the exact filename campassist.apk.
-- [x] Add regression coverage and verify the Android download control.
-- [ ] Save a release checkpoint for the APK filename update.
+- [ ] Save a release checkpoint for the Q&A pull-to-refresh update.

@@ -54,9 +54,7 @@ describe("native Android packaging", () => {
 
     expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/app-debug_456cd03c.apk"');
     expect(installControl).toContain("/Android/i.test(navigator.userAgent)");
-    expect(installControl).toContain('const ANDROID_APK_FILENAME = "campassist.apk"');
-    expect(installControl).toContain("download.download = ANDROID_APK_FILENAME");
-    expect(installControl).toContain("download.click()");
+    expect(installControl).toContain("window.location.assign(ANDROID_APK_URL)");
     expect(installControl).toContain("CampAssist works in any modern browser");
     expect(installControl).toContain("isInstalled || isNativeContainer");
   });
