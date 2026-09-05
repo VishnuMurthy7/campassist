@@ -5264,4 +5264,4 @@
 - [x] Change the website download filename to CampAssist.apk.
 - [x] Keep the installed app name CampAssist and package identity unchanged.
 - [x] Add regression coverage and verify the filename-only change.
-- [ ] Save a release checkpoint for the filename capitalization update.
+- [x] Save a release checkpoint for the filename capitalization update.
