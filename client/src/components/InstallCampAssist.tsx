@@ -9,7 +9,7 @@ type BeforeInstallPromptEvent = Event & {
 };
 
 const ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/app-debug_9405a0a9.apk";
-const ANDROID_APK_FILENAME = "campassist.apk";
+const ANDROID_APK_FILENAME = "CampAssist.apk";
 
 export function InstallCampAssist() {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);

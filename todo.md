@@ -5259,3 +5259,9 @@
 - [x] Preserve the existing package identity and native app behavior.
 - [x] Add regression coverage, rebuild the APK, and verify packaged metadata.
 - [x] Save a release checkpoint for the APK filename and launcher-name update.
+
+## APK filename capitalization only
+- [x] Change the website download filename to CampAssist.apk.
+- [x] Keep the installed app name CampAssist and package identity unchanged.
+- [x] Add regression coverage and verify the filename-only change.
+- [ ] Save a release checkpoint for the filename capitalization update.
