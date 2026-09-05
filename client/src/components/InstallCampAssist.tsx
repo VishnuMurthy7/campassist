@@ -8,7 +8,7 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-const ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/app-debug_9405a0a9.apk";
+const ANDROID_APK_URL = "/api/download/CampAssist.apk";
 const ANDROID_APK_FILENAME = "CampAssist.apk";
 
 export function InstallCampAssist() {
@@ -16,12 +16,14 @@ export function InstallCampAssist() {
   const [showGuide, setShowGuide] = useState(false);
   const [isInstalled, setIsInstalled] = useState(false);
   const [isAndroid, setIsAndroid] = useState(false);
+  const [isIos, setIsIos] = useState(false);
   const [isNativeContainer, setIsNativeContainer] = useState(false);
 
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
     setIsInstalled(standalone);
     setIsAndroid(/Android/i.test(navigator.userAgent));
+    setIsIos(/iPhone|iPad|iPod/i.test(navigator.userAgent));
     setIsNativeContainer(/CampAssistNative\/1\.0/.test(navigator.userAgent));
 
     const onBeforeInstallPrompt = (event: Event) => {
@@ -71,13 +73,13 @@ export function InstallCampAssist() {
       <Dialog open={showGuide} onOpenChange={setShowGuide}>
         <DialogContent className="max-w-md bg-[#f7f6f2] text-[#102a43]">
           <DialogHeader>
-            <DialogTitle className="font-serif text-2xl">Use CampAssist in your browser</DialogTitle>
+            <DialogTitle className="font-serif text-2xl">{isIos ? "Add CampAssist to your Home Screen" : "Use CampAssist in your browser"}</DialogTitle>
             <DialogDescription className="text-[#486581]">CampAssist works in any modern browser. You can also install the browser app where supported.</DialogDescription>
           </DialogHeader>
           <ol className="space-y-2 pl-5 text-sm leading-6 text-[#486581]">
             <li>Continue using this site in your preferred browser to access help, submissions, and request tracking.</li>
-            <li>Where available, use the browser menu to choose <strong className="text-[#102a43]">Install app</strong> or <strong className="text-[#102a43]">Add to Home screen</strong>.</li>
-            <li>On Android, use this page’s Install app button to download the native CampAssist APK instead.</li>
+            <li>On Android, use this page’s Install app button to download the native CampAssist APK. On iPhone or iPad, use Safari’s <strong className="text-[#102a43]">Share → Add to Home Screen</strong> option.</li>
+            <li>On other phones, tablets, and computers, use the browser menu to choose <strong className="text-[#102a43]">Install app</strong> or <strong className="text-[#102a43]">Add to Home screen</strong> where supported.</li>
           </ol>
           <p className="rounded-lg border border-[#b8891d]/25 bg-[#fff8e5] p-3 text-xs leading-5 text-[#684f18]">Administrator accounts remain available only on desktop or laptop systems, as required for secure content management.</p>
         </DialogContent>

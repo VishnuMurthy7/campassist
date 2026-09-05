@@ -52,12 +52,19 @@ describe("native Android packaging", () => {
   it("downloads the verified Android APK from the public install control while preserving browser guidance elsewhere", () => {
     const installControl = fromRoot("../client/src/components/InstallCampAssist.tsx");
 
-    expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/app-debug_9405a0a9.apk"');
+    expect(installControl).toContain('ANDROID_APK_URL = "/api/download/CampAssist.apk"');
     expect(installControl).toContain("/Android/i.test(navigator.userAgent)");
     expect(installControl).toContain('const ANDROID_APK_FILENAME = "CampAssist.apk"');
     expect(installControl).toContain("download.download = ANDROID_APK_FILENAME");
     expect(installControl).toContain("download.click()");
     expect(installControl).toContain("CampAssist works in any modern browser");
+    expect(installControl).toContain("Share → Add to Home Screen");
+    expect(installControl).toContain("On other phones, tablets, and computers");
     expect(installControl).toContain("isInstalled || isNativeContainer");
+
+    const storageProxy = fromRoot("../server/_core/storageProxy.ts");
+    expect(storageProxy).toContain('app.get("/api/download/CampAssist.apk"');
+    expect(storageProxy).toContain('filename="${APK_DOWNLOAD_NAME}"');
+    expect(storageProxy).toContain('const APK_DOWNLOAD_NAME = "CampAssist.apk"');
   });
 });

@@ -5265,3 +5265,10 @@
 - [x] Keep the installed app name CampAssist and package identity unchanged.
 - [x] Add regression coverage and verify the filename-only change.
 - [x] Save a release checkpoint for the filename capitalization update.
+
+## Reliable APK filename and cross-platform installation
+- [x] Diagnose why Android browsers still display the generated app_debug filename.
+- [x] Make the Android download reliably use the requested filename without changing the installed app name.
+- [x] Provide correct Android APK and iOS/other-device web/PWA installation paths.
+- [x] Add regression coverage and verify the cross-platform install guidance.
+- [ ] Save a release checkpoint for the reliable filename and cross-platform installation update.
