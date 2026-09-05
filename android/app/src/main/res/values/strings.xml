@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">campassist</string>
-    <string name="title_activity_main">campassist</string>
+    <string name="app_name">CampAssist</string>
+    <string name="title_activity_main">CampAssist</string>
     <string name="package_name">space.manus.campassist</string>
     <string name="custom_url_scheme">space.manus.campassist</string>
 </resources>

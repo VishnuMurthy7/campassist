@@ -5251,4 +5251,11 @@
 - [x] Refresh live Q&A data and update the offline cache when triggered.
 - [x] Show clear pull and refreshing feedback without losing search state.
 - [x] Add regression coverage and verify touch, keyboard, and responsive behavior.
-- [ ] Save a release checkpoint for the Q&A pull-to-refresh update.
+- [x] Save a release checkpoint for the Q&A pull-to-refresh update.
+
+## APK filename and installed app name
+- [x] Download the APK from the website with the exact filename campassist.apk.
+- [x] Set the installed Android launcher name to CampAssist.
+- [x] Preserve the existing package identity and native app behavior.
+- [x] Add regression coverage, rebuild the APK, and verify packaged metadata.
+- [x] Save a release checkpoint for the APK filename and launcher-name update.

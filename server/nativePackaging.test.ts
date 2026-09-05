@@ -7,7 +7,7 @@ describe("native Android packaging", () => {
   it("targets the published CampAssist deployment with a dedicated native container marker", () => {
     const config = fromRoot("../capacitor.config.ts");
 
-    expect(config).toContain('appName: "campassist"');
+    expect(config).toContain('appName: "CampAssist"');
     expect(config).toContain('url: "https://campassist-3jxcx4fk.manus.space"');
     expect(config).toContain('appendUserAgent: "CampAssistNative/1.0"');
     expect(config).toContain('allowNavigation: ["campassist-3jxcx4fk.manus.space"]');
@@ -28,9 +28,9 @@ describe("native Android packaging", () => {
     const config = fromRoot("../capacitor.config.ts");
     const strings = fromRoot("../android/app/src/main/res/values/strings.xml");
 
-    expect(config).toContain('appName: "campassist"');
-    expect(strings).toContain('<string name="app_name">campassist</string>');
-    expect(strings).toContain('<string name="title_activity_main">campassist</string>');
+    expect(config).toContain('appName: "CampAssist"');
+    expect(strings).toContain('<string name="app_name">CampAssist</string>');
+    expect(strings).toContain('<string name="title_activity_main">CampAssist</string>');
     expect(strings).toContain('<string name="package_name">space.manus.campassist</string>');
   });
 
@@ -52,9 +52,11 @@ describe("native Android packaging", () => {
   it("downloads the verified Android APK from the public install control while preserving browser guidance elsewhere", () => {
     const installControl = fromRoot("../client/src/components/InstallCampAssist.tsx");
 
-    expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/app-debug_456cd03c.apk"');
+    expect(installControl).toContain('ANDROID_APK_URL = "https://campassist-3jxcx4fk.manus.space/manus-storage/app-debug_9405a0a9.apk"');
     expect(installControl).toContain("/Android/i.test(navigator.userAgent)");
-    expect(installControl).toContain("window.location.assign(ANDROID_APK_URL)");
+    expect(installControl).toContain('const ANDROID_APK_FILENAME = "campassist.apk"');
+    expect(installControl).toContain("download.download = ANDROID_APK_FILENAME");
+    expect(installControl).toContain("download.click()");
     expect(installControl).toContain("CampAssist works in any modern browser");
     expect(installControl).toContain("isInstalled || isNativeContainer");
   });
