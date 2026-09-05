@@ -5271,4 +5271,4 @@
 - [x] Make the Android download reliably use the requested filename without changing the installed app name.
 - [x] Provide correct Android APK and iOS/other-device web/PWA installation paths.
 - [x] Add regression coverage and verify the cross-platform install guidance.
-- [ ] Save a release checkpoint for the reliable filename and cross-platform installation update.
+- [x] Save a release checkpoint for the reliable filename and cross-platform installation update.
