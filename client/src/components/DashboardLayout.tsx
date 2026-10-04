@@ -1,6 +1,6 @@
 import { FormEvent, useState } from "react";
 import { useLocation } from "wouter";
-import { BookOpenCheck, FileText, KeyRound, LayoutDashboard, LogOut, MonitorX, Settings2 } from "lucide-react";
+import { BookOpenCheck, FileText, KeyRound, LayoutDashboard, LogOut, MonitorX, Settings2, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +13,7 @@ const menuItems = [
   { icon: FileText, label: "Requests", path: "/admin/requests" },
   { icon: BookOpenCheck, label: "Knowledge base", path: "/admin/knowledge" },
   { icon: Settings2, label: "Topics & areas", path: "/admin/topics" },
+  { icon: UserRound, label: "Student Corner", path: "/admin/students" },
   { icon: KeyRound, label: "Account", path: "/admin/account" },
 ];
 

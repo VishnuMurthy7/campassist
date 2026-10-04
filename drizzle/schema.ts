@@ -119,6 +119,37 @@ export const adminPasswordResets = mysqlTable("adminPasswordResets", {
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 }, table => [index("admin_resets_admin_idx").on(table.adminId), index("admin_resets_expiry_idx").on(table.expiresAt)]);
 
+export const studentAccounts = mysqlTable("studentAccounts", {
+  id: int("id").autoincrement().primaryKey(),
+  collegeId: int("collegeId").notNull().references(() => colleges.id, { onDelete: "cascade" }),
+  name: varchar("name", { length: 120 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  passwordHash: varchar("passwordHash", { length: 255 }).notNull(),
+  passwordChangedByStudent: boolean("passwordChangedByStudent").default(false).notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+  lastSignedIn: timestamp("lastSignedIn"),
+}, table => [unique("students_college_email_unq").on(table.collegeId, table.email), index("student_accounts_college_idx").on(table.collegeId)]);
+
+export const studentSessions = mysqlTable("studentSessions", {
+  id: int("id").autoincrement().primaryKey(),
+  studentId: int("studentId").notNull().references(() => studentAccounts.id, { onDelete: "cascade" }),
+  tokenHash: varchar("tokenHash", { length: 128 }).notNull().unique(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  lastSeenAt: timestamp("lastSeenAt").defaultNow().notNull(),
+}, table => [index("student_sessions_student_idx").on(table.studentId), index("student_sessions_expiry_idx").on(table.expiresAt)]);
+
+export const studentPasswordResets = mysqlTable("studentPasswordResets", {
+  id: int("id").autoincrement().primaryKey(),
+  studentId: int("studentId").notNull().references(() => studentAccounts.id, { onDelete: "cascade" }),
+  tokenHash: varchar("tokenHash", { length: 128 }).notNull().unique(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  usedAt: timestamp("usedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, table => [index("student_resets_student_idx").on(table.studentId), index("student_resets_expiry_idx").on(table.expiresAt)]);
+
 export const complaints = mysqlTable(
   "complaints",
   {
@@ -133,6 +164,8 @@ export const complaints = mysqlTable(
     contactName: varchar("contactName", { length: 120 }).notNull(),
     contactEmail: varchar("contactEmail", { length: 320 }),
     contactPhone: varchar("contactPhone", { length: 32 }),
+    studentId: int("studentId").references(() => studentAccounts.id, { onDelete: "set null" }),
+    visitorId: varchar("visitorId", { length: 64 }),
     status: mysqlEnum("status", ["open", "in_progress", "resolved", "closed", "rejected"]).default("open").notNull(),
     adminNotes: text("adminNotes"),
     createdAt: timestamp("createdAt").defaultNow().notNull(),
@@ -155,3 +188,4 @@ export type KnowledgeBaseEntry = typeof knowledgeBaseEntries.$inferSelect;
 export type KnowledgeBaseImage = typeof knowledgeBaseImages.$inferSelect;
 export type Complaint = typeof complaints.$inferSelect;
 export type AdminAccount = typeof adminAccounts.$inferSelect;
+export type StudentAccount = typeof studentAccounts.$inferSelect;

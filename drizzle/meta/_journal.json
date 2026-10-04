@@ -43,6 +43,13 @@
       "when": 1787578621728,
       "tag": "0005_glorious_polaris",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1791126306744,
+      "tag": "0006_rainy_sprite",
+      "breakpoints": true
     }
   ]
 }
