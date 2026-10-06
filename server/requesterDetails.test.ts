@@ -14,6 +14,18 @@ describe("administrator requester details", () => {
     expect(db).toContain("eq(complaints.collegeId, collegeId)");
   });
 
+  it("supports public-user and student requester filters", () => {
+    const db = source("./db.ts");
+    const router = source("./routers.ts");
+    const admin = source("../client/src/pages/Admin.tsx");
+    expect(db).toContain('input.requesterType === "public"');
+    expect(db).toContain('input.requesterType === "student"');
+    expect(router).toContain("requesterType: requesterTypeSchema.optional()");
+    expect(admin).toContain('value="public">Public users');
+    expect(admin).toContain('value="student">Students');
+    expect(admin).toContain("requesterType: requesterType || undefined");
+  });
+
   it("labels public and student requesters in the administrator request workspace", () => {
     const admin = source("../client/src/pages/Admin.tsx");
     expect(admin).toContain("Public user");
@@ -23,5 +35,18 @@ describe("administrator requester details", () => {
     expect(admin).toContain("Student ID");
     expect(admin).toContain("selected.studentName");
     expect(admin).toContain("selected.studentEmail");
+  });
+});
+
+describe("request status notifications", () => {
+  it("uses the student registered email first and public contact email as fallback", () => {
+    const router = source("./routers.ts");
+    const email = source("./email.ts");
+    expect(router).toContain("sendRequestStatusEmail");
+    expect(router).toContain("const recipient = studentEmail ?? complaint.contactEmail");
+    expect(router).toContain("complaint.status !== input.status");
+    expect(router).toContain("status: statusLabels[input.status]");
+    expect(email).toContain("Your ${escapeHtml(input.requestType)} status has changed");
+    expect(email).toContain("trackingId");
   });
 });

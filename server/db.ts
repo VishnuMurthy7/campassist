@@ -94,12 +94,14 @@ export async function getRelatedPublicKnowledgeBaseEntries(collegeId: number, en
     .map(({ score: _score, sortOrder: _sortOrder, ...candidate }) => candidate);
 }
 
-export async function getAdminComplaints(collegeId: number, input: { status?: "open" | "in_progress" | "resolved" | "closed" | "rejected"; categoryId?: number; search?: string }) {
+export async function getAdminComplaints(collegeId: number, input: { status?: "open" | "in_progress" | "resolved" | "closed" | "rejected"; categoryId?: number; requesterType?: "public" | "student"; search?: string }) {
   const db = await getDb();
   if (!db) return [];
   const conditions = [eq(complaints.collegeId, collegeId)];
   if (input.status) conditions.push(eq(complaints.status, input.status));
   if (input.categoryId) conditions.push(eq(complaints.categoryId, input.categoryId));
+  if (input.requesterType === "public") conditions.push(sql`${complaints.studentId} is null`);
+  if (input.requesterType === "student") conditions.push(sql`${complaints.studentId} is not null`);
   if (input.search?.trim()) { const term = `%${input.search.trim()}%`; conditions.push(or(like(complaints.trackingId, term), like(complaints.subject, term), like(complaints.contactName, term))!); }
   return db.select({ complaint: complaints, categoryName: categories.name, subcategoryName: subcategories.name, studentId: studentAccounts.id, studentName: studentAccounts.name, studentEmail: studentAccounts.email }).from(complaints).leftJoin(categories, eq(complaints.categoryId, categories.id)).leftJoin(subcategories, eq(complaints.subcategoryId, subcategories.id)).leftJoin(studentAccounts, eq(complaints.studentId, studentAccounts.id)).where(and(...conditions)).orderBy(desc(complaints.createdAt));
 }
