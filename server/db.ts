@@ -1,6 +1,6 @@
 import { and, asc, count, desc, eq, inArray, like, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { categories, colleges, complaints, InsertUser, knowledgeBaseEntries, knowledgeBaseImages, subcategories, users } from "../drizzle/schema";
+import { categories, colleges, complaints, InsertUser, knowledgeBaseEntries, knowledgeBaseImages, studentAccounts, subcategories, users } from "../drizzle/schema";
 import { ENV } from "./_core/env";
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -101,7 +101,7 @@ export async function getAdminComplaints(collegeId: number, input: { status?: "o
   if (input.status) conditions.push(eq(complaints.status, input.status));
   if (input.categoryId) conditions.push(eq(complaints.categoryId, input.categoryId));
   if (input.search?.trim()) { const term = `%${input.search.trim()}%`; conditions.push(or(like(complaints.trackingId, term), like(complaints.subject, term), like(complaints.contactName, term))!); }
-  return db.select({ complaint: complaints, categoryName: categories.name, subcategoryName: subcategories.name }).from(complaints).leftJoin(categories, eq(complaints.categoryId, categories.id)).leftJoin(subcategories, eq(complaints.subcategoryId, subcategories.id)).where(and(...conditions)).orderBy(desc(complaints.createdAt));
+  return db.select({ complaint: complaints, categoryName: categories.name, subcategoryName: subcategories.name, studentId: studentAccounts.id, studentName: studentAccounts.name, studentEmail: studentAccounts.email }).from(complaints).leftJoin(categories, eq(complaints.categoryId, categories.id)).leftJoin(subcategories, eq(complaints.subcategoryId, subcategories.id)).leftJoin(studentAccounts, eq(complaints.studentId, studentAccounts.id)).where(and(...conditions)).orderBy(desc(complaints.createdAt));
 }
 
 export async function getAdminStats(collegeId: number) {
